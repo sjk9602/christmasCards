@@ -1,5 +1,6 @@
 // ===== envelope page =====
 
+// WORKSHOP: INTERACTIONS | Customize button actions, navigation, popups, animations, and other behavior.
 let envelope = document.getElementById("envelope-button");
 
 if (envelope != null) {
@@ -18,6 +19,8 @@ if (envelope != null) {
 // ===== gifts =====
 // change the title / text / photo for each day here
 // photo = the picture that shows up when you open the gift
+// WORKSHOP: TEXT | Edit the messages, labels, prompts, and other words shown to visitors.
+// WORKSHOP: IMAGES | Change image filenames and image paths used by this project.
 let gifts = [
     { title: "A little start", text: "Day one! Here's a hug, a hot chocolate, and a whole month of smiles ahead.", photo: "assets/photos/placeholder.svg" },
     { title: "Cozy night", text: "Tonight: blankets, a movie of your choice, and snacks on me.", photo: "assets/photos/placeholder.svg" },
@@ -225,3 +228,4 @@ if (hearts != null && !reduceMotion) {
         hearts.appendChild(heart);
     }
 }
+// WORKSHOP: MEDIA | Update audio/video playback behavior here when the project uses media controls.

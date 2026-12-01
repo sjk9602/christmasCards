@@ -1,33 +1,183 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>A Little Christmas Surprise</title>
+
+    <!-- WORKSHOP: TEXT | Change the website title displayed in the browser tab. -->
+    <title>Your Advent Calendar</title>
+
+    <!-- WORKSHOP: FONTS | Change the Google Fonts used throughout the website. -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Courgette&family=Fredoka:wght@400;500&family=Leckerli+One&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Courgette&family=Fredoka:wght@400;500;600;700&family=Leckerli+One&display=swap" rel="stylesheet">
+
+    <!-- WORKSHOP: COLORS | Customize the website's colors in style.css. -->
+    <!-- WORKSHOP: LAYOUT | Adjust the page design, spacing, and positioning in style.css. -->
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+
+<body class="calendar-page">
+
+    <!-- WORKSHOP: IMAGES | Replace or customize the decorative Christmas lights in style.css. -->
+    <div class="lights" aria-hidden="true"></div>
+
+    <!-- WORKSHOP: INTERACTIONS | Customize the falling snow effect using style.css and script.js. -->
     <div class="snow" id="snow" aria-hidden="true"></div>
+
+    <!-- WORKSHOP: LAYOUT | Main container for the advent calendar page. -->
     <main class="page">
-        <section class="content">
-            <div class="inner">
-                <span class="tag">A little holiday magic</span>
-                <h1>A letter<br>for you</h1>
-                <p class="subtitle">A little surprise for every day of December.</p>
+        <div class="layout">
 
-                <button class="envelope-button" id="envelope-button" type="button" aria-label="Open your Christmas advent calendar">
-                    <img src="assets/envelope.png" alt="">
-                    <span class="envelope-note">For Suhani,<br>with love, Raiaa</span>
-                </button>
+            <!-- WORKSHOP: IMAGES | Replace the photo paths with your own pictures. -->
+            <!-- WORKSHOP: TEXT | Change the captions underneath each photo. -->
+            <!-- WORKSHOP: LAYOUT | Adjust the placement of the photos on the left side. -->
+            <aside class="side">
 
-                <p class="hint">&#10022; CLICK THE ENVELOPE TO OPEN &#10022;</p>
-                <p class="footer-note">made with a little extra Christmas magic &#9825;</p>
-            </div>
-        </section>
+                <figure class="polaroid" style="--tilt:-4deg">
+                    <img src="assets/photos/placeholder.svg" alt="">
+                    <figcaption>us, last winter</figcaption>
+                </figure>
+
+                <figure class="polaroid" style="--tilt:3deg">
+                    <img src="assets/photos/placeholder.svg" alt="">
+                    <figcaption>our favorite day</figcaption>
+                </figure>
+
+            </aside>
+
+            <!-- WORKSHOP: LAYOUT | Main calendar section containing the heading, tree, and progress bar. -->
+            <section class="cal">
+
+                <!-- WORKSHOP: TEXT | Change the small label above the calendar. -->
+                <span class="tag">25 little surprises</span>
+
+                <!-- WORKSHOP: TEXT | Edit the main heading and instructions displayed above the calendar. -->
+                <!-- WORKSHOP: FONTS | Customize the heading and subtitle fonts in style.css. -->
+                <div class="banner">
+                    <h1>Your advent<br>calendar</h1>
+                    <p class="subtitle">Pick a gift and see what's inside.</p>
+                </div>
+
+                <!-- WORKSHOP: IMAGES | Replace the Christmas tree graphic with your own image. -->
+                <!-- WORKSHOP: INTERACTIONS | The clickable gift dates are added to this tree by script.js. -->
+                <div class="tree" id="tree">
+                    <img src="assets/advent-tree.svg" alt="A Christmas tree made of wrapped gifts">
+                </div>
+
+                <!-- WORKSHOP: COLORS | Customize the note background and progress bar colors in style.css. -->
+                <!-- WORKSHOP: TEXT | Edit the instructions and footer message below the tree. -->
+                <!-- WORKSHOP: INTERACTIONS | The status message and progress bar update as gifts are opened. -->
+                <div class="note">
+                    <p class="hint">&#10022; TAP A GIFT TO OPEN &#10022;</p>
+                    <p class="status" id="status" aria-live="polite"></p>
+                    <div class="progress" aria-hidden="true">
+                        <span id="progress-bar"></span>
+                    </div>
+                    <p class="footer-note">made with a little extra Christmas magic &#9825;</p>
+
+                    <!-- WORKSHOP: TEXT | Change the text displayed on the link back to the envelope page. -->
+                    <a class="back" href="index.html">&#8592; back to the envelope</a>
+                </div>
+
+            </section>
+
+            <!-- WORKSHOP: LAYOUT | Customize the content displayed on the right side of the calendar. -->
+            <aside class="side">
+
+                <!-- WORKSHOP: TEXT | Personalize the note with your own greeting and message. -->
+                <!-- WORKSHOP: FONTS | Customize the note's heading and paragraph fonts in style.css. -->
+                <div class="note-card">
+                    <h3>Before you start...</h3>
+                    <p>Suhani, I made this so every day of December has a little something to look forward to. Open one gift a day, no peeking ahead!</p>
+                    <p>Each one is a tiny reminder of how much I love you. I hope they make you smile as much as you make me.</p>
+                    <p class="note-sign">with love, Raiaa</p>
+                </div>
+
+                <!-- WORKSHOP: IMAGES | Replace the photo path with your own picture. -->
+                <!-- WORKSHOP: TEXT | Change the photo caption. -->
+                <figure class="polaroid" style="--tilt:-3deg">
+                    <img src="assets/photos/placeholder.svg" alt="">
+                    <figcaption>silly christmas photo</figcaption>
+                </figure>
+
+                <!-- WORKSHOP: TEXT | Customize the text displayed on the link to the final letter. -->
+                <!-- WORKSHOP: INTERACTIONS | Customize the link destination and hover effect. -->
+                <a class="to-letter" href="ending.html">
+                    <span>one last letter for you &#9825;</span>
+                    <svg viewBox="0 0 120 50" aria-hidden="true">
+                        <path d="M8 14c18 26 44 30 62 12s-6-22-8-4 30 24 48 14" fill="none" stroke="#c4283a" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M98 28l14 8-15 4" fill="none" stroke="#c4283a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+
+            </aside>
+
+        </div>
     </main>
+
+    <!-- WORKSHOP: INTERACTIONS | Customize the gift popup and how it opens when a calendar gift is clicked. -->
+    <!-- WORKSHOP: LAYOUT | Adjust the structure and placement of the gift popup. -->
+    <dialog id="gift-dialog" aria-labelledby="gift-title">
+
+        <div class="present" id="present">
+
+            <!-- WORKSHOP: COLORS | Customize the gift box and ribbon colors in style.css. -->
+            <!-- WORKSHOP: INTERACTIONS | The gift-opening animation is controlled by style.css and script.js. -->
+            <div class="giftbox" aria-hidden="true">
+                <div class="lid">
+                    <span class="bow"></span>
+                </div>
+                <div class="box"></div>
+            </div>
+
+            <!-- WORKSHOP: TEXT | The gift title, message, and photo caption are filled in by script.js. -->
+            <!-- WORKSHOP: IMAGES | The gift photo is selected and displayed by script.js. -->
+            <!-- WORKSHOP: COLORS | Customize the letter and gift popup colors in style.css. -->
+            <div class="paper">
+
+                <!-- WORKSHOP: IMAGES | Customize the decorative bow in style.css. -->
+                <span class="paper-bow" aria-hidden="true"><i></i></span>
+
+                <!-- WORKSHOP: INTERACTIONS | Customize the popup close button. -->
+                <form method="dialog">
+                    <button class="x" aria-label="Close">&times;</button>
+                </form>
+
+                <!-- WORKSHOP: TEXT | The gift day and gift title are filled in by script.js. -->
+                <p class="paper-day" id="gift-day"></p>
+
+                <div class="inside">
+
+                    <!-- WORKSHOP: IMAGES | Replace the gift photo paths in script.js with your own images. -->
+                    <!-- WORKSHOP: TEXT | Customize the photo captions in script.js. -->
+                    <figure class="gift-photo">
+                        <img id="gift-photo" alt="">
+                        <figcaption id="gift-caption"></figcaption>
+                    </figure>
+
+                    <!-- WORKSHOP: TEXT | Customize the gift titles and personal messages in script.js. -->
+                    <!-- WORKSHOP: FONTS | Change the gift message font styles in style.css. -->
+                    <div class="gift-text">
+                        <h2 id="gift-title"></h2>
+                        <p id="gift-message"></p>
+                        <p class="paper-heart">&#9825;</p>
+                        <p class="sign">with love, Raiaa</p>
+                    </div>
+
+                </div>
+
+                <!-- WORKSHOP: INTERACTIONS | Customize the button that closes the gift popup. -->
+                <!-- WORKSHOP: TEXT | Change the button label. -->
+                <button type="button" class="back-btn" id="gift-close">&#8592; Back to my calendar</button>
+
+            </div>
+        </div>
+    </dialog>
+
+    <!-- WORKSHOP: INTERACTIONS | Customize the calendar dates, gift messages, snow, and popup behavior in script.js. -->
     <script src="script.js"></script>
+
 </body>
 </html>
