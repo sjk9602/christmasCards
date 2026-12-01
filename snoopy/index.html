@@ -4,20 +4,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- WORKSHOP: TEXT | Change the browser tab title here. -->
     <title>A Little Christmas Surprise</title>
+
+    <!-- WORKSHOP: LAYOUT | Connect the HTML page to its CSS stylesheet. -->
     <link rel="stylesheet" href="style.css">
+
+    <!-- WORKSHOP: FONTS | Change or add Google Fonts used throughout the website. -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
+
 <body>
 
-    <!-- PASSWORD SCREEN -->
+    <!-- ==============================
+         WORKSHOP: LAYOUT
+         PASSWORD / LOCK SCREEN
+         This is the first screen visitors see.
+         ============================== -->
     <section id="lockScreen" class="lock-screen">
         <div class="lock-card">
+
+            <!-- WORKSHOP: COLORS | Customize the decorative elements through CSS. -->
             <div class="lock-decoration"></div>
+
+            <!-- WORKSHOP: IMAGES | Replace the Snoopy image shown on the password screen. -->
             <img src="images/snoopy-lights.png" class="lock-snoopy" alt="Snoopy with Christmas lights">
 
+            <!-- WORKSHOP: TEXT | Change the password page heading and introductory message. -->
             <p class="eyebrow">A LITTLE CHRISTMAS SURPRISE</p>
             <h1>You've got mail!</h1>
             <p class="lock-description">
@@ -25,10 +41,12 @@
                 But first, you'll need the secret code...
             </p>
 
+            <!-- WORKSHOP: INTERACTIONS | The password dots update as the visitor enters the code. -->
             <div class="password-dots" id="passwordDots">
                 <span></span><span></span><span></span><span></span>
             </div>
 
+            <!-- WORKSHOP: INTERACTIONS | Customize the number keypad and its button actions. -->
             <div class="keypad">
                 <button onclick="pressKey('1')">1</button>
                 <button onclick="pressKey('2')">2</button>
@@ -44,23 +62,36 @@
                 <button class="key-special" onclick="checkPassword()">↵</button>
             </div>
 
+            <!-- WORKSHOP: TEXT | Change the password hint and unlock button wording. -->
             <p id="passwordMessage" class="password-message">Hint: a very Christmas-y date</p>
             <button class="unlock-button" onclick="checkPassword()">Unlock your surprise ♡</button>
         </div>
     </section>
 
-    <!-- UNLOCK ANIMATION -->
+    <!-- WORKSHOP: INTERACTIONS | This container displays the animation after the password is accepted. -->
     <div id="flowerBurst" class="flower-burst"></div>
 
-    <!-- MAIN WEBSITE -->
+    <!-- ==============================
+         WORKSHOP: LAYOUT
+         MAIN WEBSITE
+         All website sections appear inside this container.
+         ============================== -->
     <div id="mainContent" class="hidden">
 
+        <!-- WORKSHOP: INTERACTIONS | JavaScript adds falling snow inside this container. -->
         <div id="snowContainer"></div>
 
-        <!-- NAVIGATION -->
+        <!-- ==============================
+             WORKSHOP: LAYOUT
+             NAVIGATION
+             Add, remove, or rearrange navigation links here.
+             ============================== -->
         <nav class="navbar">
+
+            <!-- WORKSHOP: TEXT | Change the website logo text. -->
             <a href="#home" class="nav-logo">♡ Christmas '26</a>
 
+            <!-- WORKSHOP: LAYOUT | These links navigate to different sections of the website. -->
             <div class="nav-links">
                 <a href="#home">Home</a>
                 <a href="#letter">Letter</a>
@@ -69,6 +100,7 @@
                 <a href="#gift">Gift</a>
             </div>
 
+            <!-- WORKSHOP: INTERACTIONS | The music button starts or pauses background music. -->
             <button class="music-button" onclick="toggleMusic()" id="musicButton">
                 ♫ Music
             </button>
@@ -76,9 +108,15 @@
 
         <main>
 
-            <!-- HOME -->
+            <!-- ==============================
+                 WORKSHOP: LAYOUT
+                 HOME SECTION
+                 Customize the first main section visitors see.
+                 ============================== -->
             <section id="home" class="page home-section">
                 <div class="home-content">
+
+                    <!-- WORKSHOP: TEXT | Change the welcome heading and introductory message. -->
                     <p class="eyebrow">MERRY CHRISTMAS ♡</p>
                     <h1>A little bit of<br><span>Christmas magic.</span></h1>
                     <p class="home-description">
@@ -86,10 +124,12 @@
                         I hope this makes you smile.
                     </p>
 
+                    <!-- WORKSHOP: TEXT | Change the button wording or the section it links to. -->
                     <a href="#letter" class="primary-button">Open your letter ↓</a>
                     <div class="home-note">made with love, just for you ♡</div>
                 </div>
 
+                <!-- WORKSHOP: IMAGES | Replace the main cover photo with your own image. -->
                 <div class="home-image-wrap">
                     <div class="image-frame">
                         <img src="images/cover.jpg" alt="Christmas cover photo">
@@ -97,26 +137,40 @@
                     <span class="image-caption">a little moment to remember ♡</span>
                 </div>
 
+                <!-- WORKSHOP: INTERACTIONS | This hidden Snoopy can be discovered by clicking it. -->
                 <button class="snoopy-hidden snoopy-home"
                     data-snoopy="home"
                     data-hint="Look around the welcome section!"
                     onclick="findSnoopy(this,event)"
                     aria-label="Find hidden Snoopy">
+
+                    <!-- WORKSHOP: IMAGES | Replace this hidden Snoopy image. -->
                     <img src="images/snoopy-doghouse.png" alt="">
                 </button>
             </section>
 
-            <!-- LETTER -->
+            <!-- ==============================
+                 WORKSHOP: LAYOUT
+                 LETTER SECTION
+                 Customize the personal Christmas letter.
+                 ============================== -->
             <section id="letter" class="page letter-section">
                 <div class="section-heading">
+
+                    <!-- WORKSHOP: TEXT | Change the letter section heading and subtitle. -->
                     <p class="eyebrow">SOMETHING FROM THE HEART</p>
                     <h2>A letter for you</h2>
                     <p>Because some things are better written down.</p>
                 </div>
 
                 <div class="letter-card">
+
+                    <!-- WORKSHOP: TEXT | Change the greeting at the top of the letter. -->
                     <div class="letter-top">To someone very special ♡</div>
+
                     <div class="letter-body">
+
+                        <!-- WORKSHOP: TEXT | Replace the letter with your own personal message. -->
                         <p>Dear you,</p>
 
                         <p>
@@ -141,32 +195,49 @@
                             more Christmases.
                         </p>
 
+                        <!-- WORKSHOP: TEXT | Customize the letter sign-off. -->
                         <p class="letter-signoff">
                             With lots of love,<br>
                             Me ♡
                         </p>
                     </div>
+
+                    <!-- WORKSHOP: TEXT | Change the message at the bottom of the letter. -->
                     <div class="letter-bottom">❄ Merry Christmas ❄</div>
                 </div>
 
+                <!-- WORKSHOP: INTERACTIONS | Another hidden Snoopy to discover. -->
                 <button class="snoopy-hidden snoopy-letter"
                     data-snoopy="letter"
                     data-hint="Maybe there's something hiding near the letter..."
                     onclick="findSnoopy(this,event)"
                     aria-label="Find hidden Snoopy">
+
+                    <!-- WORKSHOP: IMAGES | Replace the hidden Snoopy image. -->
                     <img src="images/snoopy-flowers.png" alt="">
                 </button>
             </section>
 
-            <!-- MEMORIES -->
+            <!-- ==============================
+                 WORKSHOP: LAYOUT
+                 MEMORIES SECTION
+                 Add or replace the photos in the scrapbook.
+                 ============================== -->
             <section id="memories" class="page memories-section">
                 <div class="section-heading">
+
+                    <!-- WORKSHOP: TEXT | Change the memories heading and subtitle. -->
                     <p class="eyebrow">LITTLE PIECES OF HAPPINESS</p>
                     <h2>Our memories</h2>
                     <p>A few moments worth keeping forever.</p>
                 </div>
 
                 <div class="scrapbook">
+
+                    <!-- WORKSHOP: IMAGES | Replace each photo with your own memory.
+                         WORKSHOP: TEXT | Change the caption underneath each photo.
+                         WORKSHOP: INTERACTIONS | Clicking a photo opens it in the lightbox. -->
+
                     <div class="memory-card">
                         <img src="images/photo1.jpg" alt="Memory one" onclick="openMemory(this)">
                         <p>one of my favorite moments ♡</p>
@@ -188,32 +259,49 @@
                     </div>
                 </div>
 
+                <!-- WORKSHOP: TEXT | Change the closing message under the scrapbook. -->
                 <p class="memories-footer">Every picture has a little story ♡</p>
 
+                <!-- WORKSHOP: INTERACTIONS | Hidden Snoopy for the memories section. -->
                 <button class="snoopy-hidden snoopy-memories"
                     data-snoopy="memories"
                     data-hint="Take a closer look around the memories!"
                     onclick="findSnoopy(this,event)"
                     aria-label="Find hidden Snoopy">
+
+                    <!-- WORKSHOP: IMAGES | Replace this hidden Snoopy image. -->
                     <img src="images/snoopy-woodstock.png" alt="">
                 </button>
             </section>
 
-            <!-- IMAGE LIGHTBOX -->
+            <!-- ==============================
+                 WORKSHOP: INTERACTIONS
+                 IMAGE LIGHTBOX
+                 Clicking a memory opens a larger version of the photo.
+                 ============================== -->
             <div id="memoryLightbox" class="lightbox" onclick="closeMemory(event)">
                 <button class="lightbox-close" onclick="closeMemory(event)">×</button>
                 <img id="lightboxImage" src="" alt="Expanded memory">
             </div>
 
-            <!-- REASONS -->
+            <!-- ==============================
+                 WORKSHOP: LAYOUT
+                 REASONS SECTION
+                 Customize the interactive cards listing reasons someone is special.
+                 ============================== -->
             <section id="reasons" class="page reasons-section">
                 <div class="section-heading">
+
+                    <!-- WORKSHOP: TEXT | Change the reasons section heading and subtitle. -->
                     <p class="eyebrow">A LITTLE REMINDER</p>
                     <h2>Reasons you're special</h2>
                     <p>Just a few of the many things I appreciate about you.</p>
                 </div>
 
                 <div class="reasons-grid">
+
+                    <!-- WORKSHOP: TEXT | Change the front and back messages on each reason card.
+                         WORKSHOP: INTERACTIONS | Clicking or pressing Enter/Space flips a card. -->
 
                     <div class="reason-card" onclick="flipReason(this)"
                         role="button" tabindex="0" aria-pressed="false"
@@ -331,6 +419,7 @@
 
                 </div>
 
+                <!-- WORKSHOP: INTERACTIONS | The progress bar updates as visitors flip reason cards. -->
                 <div class="reason-progress">
                     <span id="reasonCounter">A few reasons out of many ♡</span>
                     <div class="progress-track">
@@ -339,18 +428,27 @@
                     <p id="allReasonsMessage">And there are still a million more.</p>
                 </div>
 
+                <!-- WORKSHOP: INTERACTIONS | Hidden Snoopy for the reasons section. -->
                 <button class="snoopy-hidden snoopy-reasons"
                     data-snoopy="reasons"
                     data-hint="There's a little friend hiding near the reasons!"
                     onclick="findSnoopy(this,event)"
                     aria-label="Find hidden Snoopy">
+
+                    <!-- WORKSHOP: IMAGES | Replace this hidden Snoopy image. -->
                     <img src="images/snoopy-lights.png" alt="">
                 </button>
             </section>
 
-            <!-- GIFT -->
+            <!-- ==============================
+                 WORKSHOP: LAYOUT
+                 GIFT SECTION
+                 Customize the final Christmas surprise.
+                 ============================== -->
             <section id="gift" class="page gift-section">
                 <div class="gift-content">
+
+                    <!-- WORKSHOP: TEXT | Change the gift section heading and introduction. -->
                     <p class="eyebrow">ONE LAST THING</p>
                     <h2>Your Christmas gift</h2>
                     <p>
@@ -358,8 +456,12 @@
                         Thank you for being you.
                     </p>
 
+                    <!-- WORKSHOP: INTERACTIONS | Clicking the present opens the final gift message. -->
                     <div class="gift-box" onclick="openFinalGift()">
                         <div class="gift-lid">
+
+                            <!-- WORKSHOP: IMAGES | This SVG draws the decorative ribbon and bow.
+                                 You can replace it with another decorative image if desired. -->
                             <svg class="gift-bow" viewBox="0 0 200 150"
                                 xmlns="http://www.w3.org/2000/svg"
                                 aria-hidden="true">
@@ -389,30 +491,43 @@
                         <div class="gift-body"></div>
                     </div>
 
+                    <!-- WORKSHOP: TEXT | Change the instruction underneath the gift. -->
                     <p class="gift-instruction">Tap the present to open it!</p>
 
+                    <!-- WORKSHOP: INTERACTIONS | This message appears after the gift is opened. -->
                     <div id="finalGiftMessage" class="final-gift-message">
+
+                        <!-- WORKSHOP: TEXT | Customize the final Christmas message. -->
                         <h3>Merry Christmas! ♡</h3>
                         <p>
                             I hope your day is filled with happiness,
                             laughter, and everything you love.
                         </p>
+
+                        <!-- WORKSHOP: IMAGES | Replace the Snoopy image shown with the final gift. -->
                         <img src="images/snoopy-reindeer.png" alt="Snoopy dressed for Christmas">
                     </div>
                 </div>
 
+                <!-- WORKSHOP: INTERACTIONS | Final hidden Snoopy to discover. -->
                 <button class="snoopy-hidden snoopy-gift"
                     data-snoopy="gift"
                     data-hint="The last Snoopy is hiding somewhere around the gift!"
                     onclick="findSnoopy(this,event)"
                     aria-label="Find hidden Snoopy">
+
+                    <!-- WORKSHOP: IMAGES | Replace the hidden Snoopy image. -->
                     <img src="images/snoopy-reindeer.png" alt="">
                 </button>
             </section>
 
         </main>
 
-        <!-- TREASURE HUNT TRACKER -->
+        <!-- ==============================
+             WORKSHOP: INTERACTIONS
+             TREASURE HUNT TRACKER
+             Tracks how many hidden Snoopys the visitor discovers.
+             ============================== -->
         <div id="treasureTracker" class="treasure-tracker">
             <div class="tracker-title">Snoopy Hunt ♡</div>
             <div class="tracker-count"><span id="snoopyCount">0</span> / 5 found</div>
@@ -420,38 +535,59 @@
                 <div id="treasureProgress"></div>
             </div>
             <p id="treasureStatus">Find all five hidden Snoopys!</p>
+
+            <!-- WORKSHOP: INTERACTIONS | Clicking this button displays a treasure hunt hint. -->
             <button onclick="showTreasureHint()">Need a hint?</button>
         </div>
 
-        <!-- TREASURE REWARD -->
+        <!-- ==============================
+             WORKSHOP: INTERACTIONS
+             TREASURE REWARD
+             This popup appears after all five hidden Snoopys are found.
+             ============================== -->
         <div id="treasureReward" class="treasure-overlay" aria-hidden="true">
             <div class="treasure-card">
+
+                <!-- WORKSHOP: INTERACTIONS | Close the reward popup. -->
                 <button class="reward-close" onclick="closeTreasureReward()">×</button>
+
+                <!-- WORKSHOP: TEXT | Customize the reward heading and message. -->
                 <p class="eyebrow">YOU FOUND THEM ALL!</p>
+
+                <!-- WORKSHOP: IMAGES | Replace the Snoopy reward image. -->
                 <img class="reward-snoopy" src="images/snoopy-reindeer.png" alt="Snoopy dressed for Christmas">
+
                 <h2>You're a Snoopy detective!</h2>
                 <p>
                     You found all five hidden Snoopys!
                     Here's a little extra Christmas surprise just for you.
                 </p>
+
+                <!-- WORKSHOP: TEXT | Change the secret message shown in the reward popup. -->
                 <div class="secret-message">
                     You're one of my favorite people. Never forget that. ♡
                 </div>
+
+                <!-- WORKSHOP: INTERACTIONS | Button closes the treasure reward popup. -->
                 <button class="primary-button" onclick="closeTreasureReward()">Aww, thank you ♡</button>
             </div>
         </div>
 
+        <!-- WORKSHOP: TEXT | Customize the footer messages at the bottom of the website. -->
         <footer>
             <p>made with love and a little christmas magic ♡</p>
             <p>Merry Christmas</p>
         </footer>
 
+        <!-- WORKSHOP: INTERACTIONS | Background music is loaded from this audio file.
+             Replace the source file to use a different song. -->
         <audio id="backgroundMusic" loop>
             <source src="images/magic-lights.mp3" type="audio/mpeg">
         </audio>
 
     </div>
 
+    <!-- WORKSHOP: INTERACTIONS | Connect the JavaScript file that controls the website features. -->
     <script src="script.js"></script>
 </body>
 </html>

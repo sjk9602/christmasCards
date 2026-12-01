@@ -3,8 +3,10 @@
    CHRISTMAS SNOOPY WEBSITE
    ============================== */
 
+
 /* PASSWORD */
 
+// WORKSHOP: TEXT | Change the password students must enter to unlock the website.
 const correctPassword = "1225";
 let enteredPassword = "";
 
@@ -25,6 +27,7 @@ function clearPassword() {
 
     const message = document.getElementById("passwordMessage");
     if (message) {
+        // WORKSHOP: TEXT | Customize the hint displayed below the password entry.
         message.textContent = "Hint: a very Christmas-y date 🎄";
     }
 }
@@ -44,6 +47,7 @@ function checkPassword() {
         unlockSite();
     } else {
         if (message) {
+            // WORKSHOP: TEXT | Change the message shown when someone enters the wrong password.
             message.textContent = "Oops! Try again ♡";
         }
 
@@ -52,6 +56,7 @@ function checkPassword() {
     }
 }
 
+// WORKSHOP: INTERACTIONS | Handles keyboard input for the password screen.
 document.addEventListener("keydown", function(event) {
     const lockScreen = document.getElementById("lockScreen");
 
@@ -69,6 +74,7 @@ document.addEventListener("keydown", function(event) {
 
 /* UNLOCK ANIMATION */
 
+// WORKSHOP: INTERACTIONS | Controls what happens when the correct password is entered.
 function unlockSite() {
     const lock = document.getElementById("lockScreen");
     const main = document.getElementById("mainContent");
@@ -103,6 +109,8 @@ function unlockSite() {
     }, 3500);
 }
 
+// WORKSHOP: IMAGES | Replace these image paths to use different pictures in the unlock animation.
+// WORKSHOP: LAYOUT | Adjust the number of rows and columns to change how many images appear.
 function createFlowerBloom() {
     const burst = document.getElementById("flowerBurst");
     burst.innerHTML = "";
@@ -141,6 +149,7 @@ function createFlowerBloom() {
 
 /* NAVIGATION */
 
+// WORKSHOP: INTERACTIONS | Highlights the navigation link for the section currently being viewed.
 function initializeNavigation() {
     const sections = document.querySelectorAll("main .page");
     const navLinks = document.querySelectorAll(".nav-links a");
@@ -168,6 +177,7 @@ function initializeNavigation() {
 
 /* MUSIC */
 
+// WORKSHOP: INTERACTIONS | Controls the background music play and pause button.
 let musicPlaying = false;
 
 function toggleMusic() {
@@ -193,6 +203,7 @@ function toggleMusic() {
 
 /* SNOW */
 
+// WORKSHOP: INTERACTIONS | Controls the falling snow animation.
 let snowInterval = null;
 
 function startSnow() {
@@ -207,8 +218,11 @@ function createSnowflake() {
 
     const snowflake = document.createElement("span");
     snowflake.className = "snowflake";
+
+    // WORKSHOP: TEXT | Change the characters used for the falling snow.
     snowflake.textContent = Math.random() > 0.5 ? "❄" : "·";
 
+    // WORKSHOP: LAYOUT | Adjust the random positions and sizes of the snowflakes.
     snowflake.style.left = `${Math.random() * 100}%`;
     snowflake.style.fontSize = `${8 + Math.random() * 12}px`;
     snowflake.style.opacity = `${0.35 + Math.random() * 0.55}`;
@@ -222,6 +236,7 @@ function createSnowflake() {
 
 /* TREASURE HUNT */
 
+// WORKSHOP: INTERACTIONS | Tracks which hidden Snoopys have been discovered.
 const foundSnoopys = new Set();
 
 function initializeTreasureHunt() {
@@ -257,6 +272,7 @@ function updateTreasureTracker() {
     count.textContent = foundSnoopys.size;
     progress.style.width = `${(foundSnoopys.size / 5) * 100}%`;
 
+    // WORKSHOP: TEXT | Customize the messages displayed as students find hidden Snoopys.
     if (foundSnoopys.size === 5) {
         status.textContent = "You found every Snoopy! 🎉";
     } else if (foundSnoopys.size === 0) {
@@ -266,6 +282,7 @@ function updateTreasureTracker() {
     }
 }
 
+// WORKSHOP: INTERACTIONS | Shows a hint and scrolls the page to the next hidden Snoopy.
 function showTreasureHint() {
     const hiddenSnoopys = document.querySelectorAll(".snoopy-hidden:not(.found)");
 
@@ -307,6 +324,7 @@ function closeTreasureReward() {
 
 /* MEMORY LIGHTBOX */
 
+// WORKSHOP: INTERACTIONS | Opens a larger view of a memory photo when it is clicked.
 function openMemory(image) {
     const lightbox = document.getElementById("memoryLightbox");
     const lightboxImage = document.getElementById("lightboxImage");
@@ -338,6 +356,7 @@ function closeMemory(event) {
 
 /* REASONS */
 
+// WORKSHOP: TEXT | Customize the messages displayed below the reasons cards.
 function updateReasonProgress() {
     const cards = document.querySelectorAll(".reason-card");
     const counter = document.getElementById("reasonCounter");
@@ -351,8 +370,10 @@ function updateReasonProgress() {
     message.textContent = "And there are still a million more.";
 }
 
+
 /* REASONS CARD FLIP */
 
+// WORKSHOP: INTERACTIONS | Flips a reason card when someone clicks it.
 function flipReason(card) {
     if (!card) return;
 
@@ -364,6 +385,7 @@ function flipReason(card) {
 
 /* FINAL GIFT */
 
+// WORKSHOP: INTERACTIONS | Opens the gift box and reveals the final message.
 function openFinalGift() {
     const gift = document.querySelector(".gift-box");
     const message = document.getElementById("finalGiftMessage");
@@ -377,6 +399,7 @@ function openFinalGift() {
 
 /* CLOSE OVERLAYS WITH ESCAPE */
 
+// WORKSHOP: INTERACTIONS | Allows users to close popups and the memory lightbox with Escape.
 document.addEventListener("keydown", function(event) {
     if (event.key === "Escape") {
         closeTreasureReward();
@@ -395,6 +418,7 @@ document.addEventListener("keydown", function(event) {
 
 /* INITIALIZE */
 
+// WORKSHOP: INTERACTIONS | Initializes the treasure hunt when the page has finished loading.
 document.addEventListener("DOMContentLoaded", function() {
     initializeTreasureHunt();
 });

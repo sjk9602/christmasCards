@@ -3,12 +3,15 @@
    CHRISTMAS SNOOPY WEBSITE
    ============================== */
 
+/* WORKSHOP: LAYOUT | Global settings that apply to all elements on the website. */
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
 
+/* WORKSHOP: COLORS | Change the color variables here to update the website's overall color theme. */
+/* WORKSHOP: FONTS | Change the font variables here to update the fonts used throughout the website. */
 :root {
     --red: #a51f32;
     --dark-red: #791829;
@@ -24,11 +27,14 @@
     --sans: 'Nunito', sans-serif;
 }
 
+/* WORKSHOP: LAYOUT | Controls smooth scrolling and the space above sections when navigating. */
 html {
     scroll-behavior: smooth;
     scroll-padding-top: 85px;
 }
 
+/* WORKSHOP: COLORS | Change the default page background and text colors. */
+/* WORKSHOP: FONTS | Change the default font used across the website. */
 body {
     background: var(--cream);
     color: var(--text);
@@ -36,25 +42,33 @@ body {
     overflow-x: hidden;
 }
 
+/* WORKSHOP: FONTS | Makes buttons and links use the same font as the rest of the website. */
 button, a {
     font-family: inherit;
 }
 
+/* WORKSHOP: INTERACTIONS | Makes buttons display a pointer when hovered over. */
 button {
     cursor: pointer;
 }
 
+/* WORKSHOP: IMAGES | Controls how images behave by default and prevents them from overflowing their containers. */
 img {
     display: block;
     max-width: 100%;
 }
 
+/* WORKSHOP: LAYOUT | Hides elements when the hidden class is applied. */
 .hidden {
     display: none !important;
 }
 
+
 /* PASSWORD SCREEN */
 
+/* WORKSHOP: LAYOUT | Controls the full-screen password page, including its position and alignment. */
+/* WORKSHOP: COLORS | Change the background gradients and colors of the password screen. */
+/* WORKSHOP: INTERACTIONS | Adjust the transition used when the password screen disappears. */
 .lock-screen {
     position: fixed;
     inset: 0;
@@ -71,6 +85,8 @@ img {
     transition: opacity 1s ease, visibility 1s ease;
 }
 
+/* WORKSHOP: LAYOUT | Adjust the size, spacing, and alignment of the password card. */
+/* WORKSHOP: COLORS | Change the card background, border, and shadow. */
 .lock-card {
     position: relative;
     width: min(100%, 420px);
@@ -82,6 +98,8 @@ img {
     box-shadow: 0 18px 55px #4b39251a;
 }
 
+/* WORKSHOP: LAYOUT | Positions the decorative symbol in the top-right corner of the password card. */
+/* WORKSHOP: FONTS | Change the size of the decorative symbol. */
 .lock-decoration {
     position: absolute;
     top: 18px;
@@ -89,6 +107,7 @@ img {
     font-size: 25px;
 }
 
+/* WORKSHOP: IMAGES | Controls the size and placement of the Snoopy image on the password screen. */
 .lock-snoopy {
     width: 125px;
     height: 115px;
@@ -96,6 +115,8 @@ img {
     margin: 0 auto 10px;
 }
 
+/* WORKSHOP: COLORS | Change the color of the small introductory label. */
+/* WORKSHOP: FONTS | Customize its size, weight, and letter spacing. */
 .eyebrow {
     color: var(--red);
     font-size: 10px;
@@ -104,6 +125,8 @@ img {
     margin-bottom: 12px;
 }
 
+/* WORKSHOP: FONTS | Customize the main password heading's font and size. */
+/* WORKSHOP: COLORS | Change the heading color. */
 .lock-card h1 {
     font-family: var(--serif);
     font-size: clamp(32px, 7vw, 43px);
@@ -111,6 +134,9 @@ img {
     font-weight: 400;
 }
 
+/* WORKSHOP: LAYOUT | Adjust the width and spacing of the password description. */
+/* WORKSHOP: FONTS | Customize its font size and line spacing. */
+/* WORKSHOP: COLORS | Change the description text color. */
 .lock-description {
     max-width: 300px;
     margin: 12px auto 22px;
@@ -119,6 +145,7 @@ img {
     line-height: 1.7;
 }
 
+/* WORKSHOP: LAYOUT | Controls the alignment and spacing of the password dots. */
 .password-dots {
     display: flex;
     justify-content: center;
@@ -126,6 +153,9 @@ img {
     margin: 22px 0;
 }
 
+/* WORKSHOP: LAYOUT | Change the size and shape of each password dot. */
+/* WORKSHOP: COLORS | Change the outline and background of the empty dots. */
+/* WORKSHOP: INTERACTIONS | Controls the transition when a password dot is filled. */
 .password-dots span {
     width: 12px;
     height: 12px;
@@ -134,11 +164,13 @@ img {
     transition: background .2s;
 }
 
+/* WORKSHOP: COLORS | Change the color of the dots after a number is entered. */
 .password-dots span.filled {
     background: var(--red);
     border-color: var(--red);
 }
 
+/* WORKSHOP: LAYOUT | Controls the keypad's grid, button spacing, and overall width. */
 .keypad {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -147,6 +179,10 @@ img {
     margin: 0 auto 18px;
 }
 
+/* WORKSHOP: LAYOUT | Adjust the size, padding, and rounded corners of the keypad buttons. */
+/* WORKSHOP: COLORS | Change the button background, border, and number color. */
+/* WORKSHOP: FONTS | Customize the size and weight of the keypad numbers. */
+/* WORKSHOP: INTERACTIONS | Controls the hover transition for keypad buttons. */
 .keypad button {
     height: 48px;
     border: 1px solid #eadfd1;
@@ -158,15 +194,21 @@ img {
     transition: .2s;
 }
 
+/* WORKSHOP: COLORS | Change the keypad button's background when hovered over. */
+/* WORKSHOP: INTERACTIONS | Adjust how far the button moves when hovered over. */
 .keypad button:hover {
     background: var(--light-green);
     transform: translateY(-2px);
 }
 
+/* WORKSHOP: COLORS | Change the color of the special keypad buttons. */
 .keypad .key-special {
     color: var(--red);
 }
 
+/* WORKSHOP: LAYOUT | Controls the space reserved for password feedback messages. */
+/* WORKSHOP: FONTS | Customize the message size. */
+/* WORKSHOP: COLORS | Change the message color. */
 .password-message {
     min-height: 20px;
     color: var(--muted);
@@ -174,6 +216,10 @@ img {
     margin-bottom: 14px;
 }
 
+/* WORKSHOP: LAYOUT | Adjust the size, padding, and rounded shape of the unlock button. */
+/* WORKSHOP: COLORS | Change the button background and text color. */
+/* WORKSHOP: FONTS | Customize the button text. */
+/* WORKSHOP: INTERACTIONS | Controls the button's hover transition. */
 .unlock-button {
     border: 0;
     border-radius: 30px;
@@ -184,13 +230,19 @@ img {
     transition: .2s;
 }
 
+/* WORKSHOP: COLORS | Change the unlock button's hover background. */
+/* WORKSHOP: INTERACTIONS | Adjust how far the button moves when hovered over. */
 .unlock-button:hover {
     background: var(--dark-red);
     transform: translateY(-2px);
 }
 
+
 /* UNLOCK ANIMATION */
 
+/* WORKSHOP: LAYOUT | Controls the full-screen animation overlay that appears after the password is entered. */
+/* WORKSHOP: COLORS | Change the background behind the animated images. */
+/* WORKSHOP: INTERACTIONS | The active class makes this overlay visible. */
 .flower-burst {
     position: fixed;
     inset: 0;
@@ -201,10 +253,13 @@ img {
     background: #f8f1e5;
 }
 
+/* WORKSHOP: INTERACTIONS | Controls when the unlock animation overlay is displayed. */
 .flower-burst.active {
     display: block;
 }
 
+/* WORKSHOP: IMAGES | Adjust the size, image fitting, and shadow of the Snoopy images in the unlock animation. */
+/* WORKSHOP: INTERACTIONS | Customize the animation applied to each image. */
 .bloom-flower {
     position: absolute;
     width: 85px;
@@ -215,6 +270,7 @@ img {
     filter: drop-shadow(0 5px 8px #3e2b241a);
 }
 
+/* WORKSHOP: INTERACTIONS | Customize how the Snoopy images appear, move, rotate, and disappear. */
 @keyframes snoopyFadeIn {
     0% {
         opacity: 0;
@@ -234,10 +290,12 @@ img {
     }
 }
 
+/* WORKSHOP: INTERACTIONS | Controls the fade-out animation of the unlock overlay. */
 .flower-burst.fade-out {
     animation: overlayFade .9s ease forwards;
 }
 
+/* WORKSHOP: INTERACTIONS | Defines how the overlay fades away. */
 @keyframes overlayFade {
     to {
         opacity: 0;
@@ -245,6 +303,8 @@ img {
     }
 }
 
+/* WORKSHOP: LAYOUT | Controls the main website container and its minimum height. */
+/* WORKSHOP: INTERACTIONS | Adjust the fade transition when the main content appears. */
 #mainContent {
     position: relative;
     min-height: 100vh;
@@ -252,8 +312,11 @@ img {
     transition: opacity 1.4s ease;
 }
 
+
 /* NAVIGATION */
 
+/* WORKSHOP: LAYOUT | Controls the navigation bar's position, spacing, alignment, and height. */
+/* WORKSHOP: COLORS | Customize the navigation background and bottom border. */
 .navbar {
     position: sticky;
     top: 0;
@@ -269,6 +332,9 @@ img {
     backdrop-filter: blur(12px);
 }
 
+/* WORKSHOP: FONTS | Customize the navigation logo's font and size. */
+/* WORKSHOP: COLORS | Change the logo color. */
+/* WORKSHOP: LAYOUT | Controls how the logo fits in the navigation bar. */
 .nav-logo {
     color: var(--green);
     font-family: var(--serif);
@@ -277,6 +343,7 @@ img {
     white-space: nowrap;
 }
 
+/* WORKSHOP: LAYOUT | Controls the alignment and spacing between navigation links. */
 .nav-links {
     display: flex;
     align-items: center;
@@ -284,6 +351,9 @@ img {
     gap: clamp(12px, 2.5vw, 30px);
 }
 
+/* WORKSHOP: FONTS | Customize navigation link size and weight. */
+/* WORKSHOP: COLORS | Change the default navigation link color. */
+/* WORKSHOP: INTERACTIONS | Controls the link color transition on hover and when active. */
 .nav-links a {
     color: var(--text);
     font-size: 12px;
@@ -292,11 +362,15 @@ img {
     transition: color .2s;
 }
 
+/* WORKSHOP: COLORS | Change the color of navigation links when hovered over or when their section is active. */
 .nav-links a:hover,
 .nav-links a.active {
     color: var(--red);
 }
 
+/* WORKSHOP: LAYOUT | Adjust the music button's padding and rounded shape. */
+/* WORKSHOP: COLORS | Customize the button border, background, and text color. */
+/* WORKSHOP: FONTS | Change the music button text size and weight. */
 .music-button {
     border: 1px solid #d9c8b4;
     border-radius: 25px;
@@ -308,18 +382,24 @@ img {
     white-space: nowrap;
 }
 
+/* WORKSHOP: COLORS | Change the music button's background when hovered over. */
 .music-button:hover {
     background: var(--light-green);
 }
 
+
 /* GENERAL SECTIONS */
 
+/* WORKSHOP: LAYOUT | Controls the default spacing and overflow behavior of each website section. */
 .page {
     position: relative;
     padding: 100px 7%;
     overflow: hidden;
 }
 
+/* WORKSHOP: LAYOUT | Adjusts the spacing and alignment of section headings. */
+/* WORKSHOP: FONTS | Customize the section heading font and size. */
+/* WORKSHOP: COLORS | Change the section heading color. */
 .section-heading {
     text-align: center;
     margin-bottom: 45px;
@@ -333,14 +413,20 @@ img {
     color: var(--green);
 }
 
+/* WORKSHOP: FONTS | Customize the smaller descriptions below section headings. */
+/* WORKSHOP: COLORS | Change the description text color. */
+/* WORKSHOP: LAYOUT | Adjust the space between the heading and its description. */
 .section-heading > p:last-child {
     margin-top: 10px;
     color: var(--muted);
     font-size: 14px;
 }
 
+
 /* HOME */
 
+/* WORKSHOP: LAYOUT | Controls the home section's height, two-column layout, spacing, and alignment. */
+/* WORKSHOP: COLORS | Customize the subtle background decoration. */
 .home-section {
     min-height: 650px;
     display: grid;
@@ -352,10 +438,13 @@ img {
         transparent;
 }
 
+/* WORKSHOP: LAYOUT | Controls the width of the home section's text content. */
 .home-content {
     max-width: 540px;
 }
 
+/* WORKSHOP: FONTS | Customize the main home heading's font, size, and line spacing. */
+/* WORKSHOP: COLORS | Change the heading color. */
 .home-content h1 {
     font-family: var(--serif);
     font-size: clamp(45px, 6vw, 75px);
@@ -364,10 +453,14 @@ img {
     color: var(--green);
 }
 
+/* WORKSHOP: COLORS | Change the color of the highlighted words in the home heading. */
 .home-content h1 span {
     color: var(--red);
 }
 
+/* WORKSHOP: LAYOUT | Adjust the width and spacing of the home description. */
+/* WORKSHOP: FONTS | Customize the description size and line spacing. */
+/* WORKSHOP: COLORS | Change the description text color. */
 .home-description {
     max-width: 420px;
     color: var(--muted);
@@ -376,6 +469,10 @@ img {
     margin: 22px 0 28px;
 }
 
+/* WORKSHOP: LAYOUT | Adjust the button's padding and shape. */
+/* WORKSHOP: COLORS | Customize the button background and text color. */
+/* WORKSHOP: FONTS | Change the button text size and weight. */
+/* WORKSHOP: INTERACTIONS | Controls the button's hover transition. */
 .primary-button {
     display: inline-block;
     padding: 13px 24px;
@@ -389,21 +486,28 @@ img {
     transition: .2s;
 }
 
+/* WORKSHOP: COLORS | Change the primary button's hover background. */
+/* WORKSHOP: INTERACTIONS | Adjust how far the button moves when hovered over. */
 .primary-button:hover {
     background: var(--dark-red);
     transform: translateY(-3px);
 }
 
+/* WORKSHOP: FONTS | Customize the small note below the home button. */
+/* WORKSHOP: COLORS | Change the note text color. */
 .home-note {
     margin-top: 25px;
     color: var(--muted);
     font-size: 12px;
 }
 
+/* WORKSHOP: LAYOUT | Controls the alignment of the home image and its caption. */
 .home-image-wrap {
     text-align: center;
 }
 
+/* WORKSHOP: IMAGES | Adjust the size, padding, background, shadow, and rotation of the main home photo frame. */
+/* WORKSHOP: LAYOUT | Controls the image frame's dimensions and placement. */
 .image-frame {
     width: min(100%, 340px);
     height: 390px;
@@ -414,12 +518,16 @@ img {
     transform: rotate(2deg);
 }
 
+/* WORKSHOP: IMAGES | Controls how the home photo fills its frame. */
 .image-frame img {
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
 
+/* WORKSHOP: FONTS | Customize the home photo caption's font size. */
+/* WORKSHOP: COLORS | Change the caption text color. */
+/* WORKSHOP: LAYOUT | Adjust the spacing below the image. */
 .image-caption {
     display: block;
     margin-top: 18px;
@@ -427,12 +535,16 @@ img {
     font-size: 12px;
 }
 
+
 /* LETTER */
 
+/* WORKSHOP: COLORS | Change the background color of the letter section. */
 .letter-section {
     background: rgba(231, 238, 228, .88);
 }
 
+/* WORKSHOP: LAYOUT | Controls the letter card's width, spacing, and rotation. */
+/* WORKSHOP: COLORS | Customize the letter card background, border, and shadow. */
 .letter-card {
     position: relative;
     max-width: 680px;
@@ -444,6 +556,9 @@ img {
     transform: rotate(-.5deg);
 }
 
+/* WORKSHOP: FONTS | Customize the font and size of the decorative letter text. */
+/* WORKSHOP: COLORS | Change the decorative letter text color. */
+/* WORKSHOP: LAYOUT | Controls the alignment of the top and bottom decorations. */
 .letter-top,
 .letter-bottom {
     text-align: center;
@@ -452,11 +567,15 @@ img {
     font-size: 20px;
 }
 
+/* WORKSHOP: LAYOUT | Adjusts the spacing and divider below the top of the letter. */
 .letter-top {
     padding-bottom: 20px;
     border-bottom: 1px dashed #d9c9b5;
 }
 
+/* WORKSHOP: FONTS | Customize the letter's main font, size, and line spacing. */
+/* WORKSHOP: COLORS | Change the letter body text color. */
+/* WORKSHOP: LAYOUT | Adjust the spacing inside the letter. */
 .letter-body {
     padding: 25px 0;
     color: #66594d;
@@ -465,27 +584,35 @@ img {
     line-height: 2;
 }
 
+/* WORKSHOP: LAYOUT | Adjusts the spacing between paragraphs in the letter. */
 .letter-body p {
     margin-bottom: 17px;
 }
 
+/* WORKSHOP: COLORS | Change the color and style of the letter sign-off. */
+/* WORKSHOP: FONTS | Customize the sign-off text style. */
 .letter-signoff {
     color: var(--red);
     font-style: italic;
 }
 
+/* WORKSHOP: LAYOUT | Adjusts the spacing and divider below the letter. */
+/* WORKSHOP: FONTS | Customize the bottom decoration's font size. */
 .letter-bottom {
     padding-top: 18px;
     border-top: 1px dashed #d9c9b5;
     font-size: 15px;
 }
 
+
 /* MEMORIES */
 
+/* WORKSHOP: COLORS | Change the background color of the memories section. */
 .memories-section {
     background: rgba(251, 246, 233, .88);
 }
 
+/* WORKSHOP: LAYOUT | Controls the scrapbook grid, number of columns, spacing, and maximum width. */
 .scrapbook {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -494,6 +621,8 @@ img {
     margin: auto;
 }
 
+/* WORKSHOP: IMAGES | Controls the photo card background, padding, shadow, and rotation. */
+/* WORKSHOP: INTERACTIONS | Adjusts the transition when a memory card is hovered over. */
 .memory-card {
     padding: 10px 10px 16px;
     background: white;
@@ -502,15 +631,19 @@ img {
     transition: transform .25s, box-shadow .25s;
 }
 
+/* WORKSHOP: IMAGES | Changes the rotation of alternating scrapbook cards. */
 .memory-card:nth-child(even) {
     transform: rotate(1.5deg);
 }
 
+/* WORKSHOP: INTERACTIONS | Controls the movement and shadow of a scrapbook card when hovered over. */
 .memory-card:hover {
     transform: translateY(-7px) rotate(0);
     box-shadow: 0 14px 30px #3e302026;
 }
 
+/* WORKSHOP: IMAGES | Adjust the size, cropping, and shape of the scrapbook photos. */
+/* WORKSHOP: INTERACTIONS | The cursor indicates that the image can be enlarged. */
 .memory-card img {
     width: 100%;
     height: 210px;
@@ -519,6 +652,9 @@ img {
     border-radius: 2px;
 }
 
+/* WORKSHOP: FONTS | Customize the scrapbook captions' font and size. */
+/* WORKSHOP: COLORS | Change the caption text color. */
+/* WORKSHOP: LAYOUT | Controls the caption alignment and spacing. */
 .memory-card p {
     margin-top: 12px;
     color: var(--muted);
@@ -527,6 +663,9 @@ img {
     text-align: center;
 }
 
+/* WORKSHOP: FONTS | Customize the text below the scrapbook. */
+/* WORKSHOP: COLORS | Change its color. */
+/* WORKSHOP: LAYOUT | Adjust the spacing and alignment. */
 .memories-footer {
     margin-top: 35px;
     color: var(--red);
@@ -534,8 +673,12 @@ img {
     text-align: center;
 }
 
+
 /* LIGHTBOX */
 
+/* WORKSHOP: LAYOUT | Controls the full-screen image viewer's position, alignment, and padding. */
+/* WORKSHOP: COLORS | Change the dark background behind the enlarged photo. */
+/* WORKSHOP: INTERACTIONS | The active class makes the image viewer appear. */
 .lightbox {
     position: fixed;
     inset: 0;
@@ -547,10 +690,12 @@ img {
     background: #1b211de8;
 }
 
+/* WORKSHOP: INTERACTIONS | Displays the lightbox when its active class is added. */
 .lightbox.active {
     display: flex;
 }
 
+/* WORKSHOP: IMAGES | Controls the maximum size, cropping, border, and shadow of the enlarged photo. */
 .lightbox img {
     max-width: min(85vw, 850px);
     max-height: 78vh;
@@ -561,6 +706,9 @@ img {
     box-shadow: 0 15px 50px #0005;
 }
 
+/* WORKSHOP: LAYOUT | Positions the lightbox close button. */
+/* WORKSHOP: FONTS | Customize the close symbol size. */
+/* WORKSHOP: COLORS | Change the close symbol color. */
 .lightbox-close {
     position: absolute;
     top: 20px;
@@ -571,12 +719,15 @@ img {
     font-size: 40px;
 }
 
+
 /* REASONS SECTION */
 
+/* WORKSHOP: COLORS | Change the background of the reasons section. */
 .reasons-section {
     background: transparent;
 }
 
+/* WORKSHOP: LAYOUT | Controls the reasons cards grid, number of columns, spacing, and maximum width. */
 .reasons-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -585,8 +736,11 @@ img {
     margin: auto;
 }
 
+
 /* FLIP CARD */
 
+/* WORKSHOP: LAYOUT | Adjust the size, shape, and positioning of each reason card. */
+/* WORKSHOP: INTERACTIONS | Controls the 3D perspective and clickable behavior of the cards. */
 .reason-card {
     position: relative;
     min-width: 0;
@@ -601,6 +755,8 @@ img {
     outline: none;
 }
 
+/* WORKSHOP: LAYOUT | Controls the inner card dimensions. */
+/* WORKSHOP: INTERACTIONS | Enables the 3D flip effect and controls its transition speed. */
 .reason-card-inner {
     position: relative;
     width: 100%;
@@ -610,11 +766,15 @@ img {
     transition: transform .75s cubic-bezier(.2, .7, .3, 1);
 }
 
+/* WORKSHOP: INTERACTIONS | Controls the card flip when a reason card is clicked. */
 .reason-card.flipped .reason-card-inner {
     transform: rotateY(180deg);
     -webkit-transform: rotateY(180deg);
 }
 
+/* WORKSHOP: LAYOUT | Controls the positioning, spacing, and alignment of both sides of the reason card. */
+/* WORKSHOP: COLORS | Customize the default card background, border, and shadow. */
+/* WORKSHOP: INTERACTIONS | Hides the back side of each card until it is flipped. */
 .reason-front,
 .reason-back {
     position: absolute;
@@ -633,11 +793,15 @@ img {
     -webkit-backface-visibility: hidden;
 }
 
+/* WORKSHOP: INTERACTIONS | Sets the front side's initial position. */
 .reason-front {
     transform: rotateY(0deg);
     -webkit-transform: rotateY(0deg);
 }
 
+/* WORKSHOP: FONTS | Customize the small number or label on the front of each card. */
+/* WORKSHOP: COLORS | Change its color. */
+/* WORKSHOP: LAYOUT | Adjust the spacing below it. */
 .reason-front span {
     color: var(--red);
     font-weight: 800;
@@ -645,6 +809,9 @@ img {
     margin-bottom: 20px;
 }
 
+/* WORKSHOP: FONTS | Customize the headings on both sides of the reason cards. */
+/* WORKSHOP: COLORS | Change the heading color. */
+/* WORKSHOP: LAYOUT | Adjust the heading size and spacing. */
 .reason-front h3,
 .reason-back h3 {
     font-family: var(--serif);
@@ -654,6 +821,9 @@ img {
     font-weight: 400;
 }
 
+/* WORKSHOP: FONTS | Customize the paragraph text on both sides of the reason cards. */
+/* WORKSHOP: COLORS | Change the paragraph text color. */
+/* WORKSHOP: LAYOUT | Adjust the paragraph line spacing. */
 .reason-front p,
 .reason-back p {
     color: var(--muted);
@@ -662,6 +832,9 @@ img {
     margin: 0;
 }
 
+/* WORKSHOP: FONTS | Customize the small instruction at the bottom of the front of each card. */
+/* WORKSHOP: COLORS | Change its color. */
+/* WORKSHOP: LAYOUT | Adjust the spacing above it. */
 .reason-front small {
     color: var(--red);
     font-size: 11px;
@@ -669,6 +842,9 @@ img {
     letter-spacing: 1px;
 }
 
+/* WORKSHOP: COLORS | Change the background and border of the back of each reason card. */
+/* WORKSHOP: LAYOUT | Controls the alignment of the back-side content. */
+/* WORKSHOP: INTERACTIONS | Positions the back of the card so it appears after the flip. */
 .reason-back {
     transform: rotateY(180deg);
     -webkit-transform: rotateY(180deg);
@@ -678,39 +854,55 @@ img {
     border-color: var(--green);
 }
 
+/* WORKSHOP: FONTS | Customize the decorative symbol on the back of each card. */
+/* WORKSHOP: COLORS | Change its color. */
+/* WORKSHOP: LAYOUT | Adjust its size and spacing. */
 .reason-back span {
     color: #f3d78d;
     font-size: 30px;
     margin-bottom: 12px;
 }
 
+/* WORKSHOP: COLORS | Change the heading color on the back of each card. */
 .reason-back h3 {
     color: var(--white);
 }
 
+/* WORKSHOP: COLORS | Change the paragraph color on the back of each card. */
+/* WORKSHOP: FONTS | Customize its size. */
 .reason-back p {
     color: #f1eee4;
     font-size: 15px;
 }
 
+/* WORKSHOP: COLORS | Customize the small decorative text on the back of each card. */
+/* WORKSHOP: FONTS | Adjust its size. */
+/* WORKSHOP: LAYOUT | Adjust the spacing above it. */
 .reason-back small {
     color: #f3d78d;
     margin-top: 18px;
     font-size: 17px;
 }
 
+/* WORKSHOP: INTERACTIONS | Adds a stronger shadow when a reason card is hovered over. */
 .reason-card:hover .reason-front,
 .reason-card:hover .reason-back {
     box-shadow: 0 10px 25px rgba(36, 84, 59, .16);
 }
 
+/* WORKSHOP: INTERACTIONS | Adds a visible outline when a reason card is selected using a keyboard. */
+/* WORKSHOP: COLORS | Change the outline color. */
 .reason-card:focus-visible {
     outline: 3px solid var(--gold);
     outline-offset: 5px;
 }
 
+
 /* REASONS PROGRESS */
 
+/* WORKSHOP: LAYOUT | Controls the width, spacing, and alignment of the reasons progress area. */
+/* WORKSHOP: FONTS | Customize the progress text size. */
+/* WORKSHOP: COLORS | Change the progress text color. */
 .reason-progress {
     max-width: 420px;
     margin: 35px auto 0;
@@ -719,6 +911,8 @@ img {
     font-size: 12px;
 }
 
+/* WORKSHOP: LAYOUT | Adjusts the height, spacing, and rounded shape of the progress track. */
+/* WORKSHOP: COLORS | Change the empty progress track background. */
 .progress-track {
     height: 7px;
     margin: 12px 0;
@@ -727,6 +921,8 @@ img {
     background: #e1d3c3;
 }
 
+/* WORKSHOP: LAYOUT | Controls the size and shape of the filled progress bar. */
+/* WORKSHOP: COLORS | Change the progress bar color. */
 #reasonProgressBar {
     width: 100%;
     height: 100%;
@@ -734,8 +930,11 @@ img {
     border-radius: 10px;
 }
 
+
 /* GIFT */
 
+/* WORKSHOP: LAYOUT | Controls the gift section's minimum height, alignment, and spacing. */
+/* WORKSHOP: COLORS | Change the gift section background. */
 .gift-section {
     min-height: 600px;
     display: flex;
@@ -745,10 +944,14 @@ img {
     text-align: center;
 }
 
+/* WORKSHOP: LAYOUT | Controls the maximum width of the gift section content. */
 .gift-content {
     max-width: 550px;
 }
 
+/* WORKSHOP: FONTS | Customize the descriptive text in the gift section. */
+/* WORKSHOP: COLORS | Change the descriptive text color. */
+/* WORKSHOP: LAYOUT | Adjust the spacing around the text. */
 .gift-content > p:not(.eyebrow):not(.gift-instruction) {
     margin: 14px auto;
     color: var(--muted);
@@ -756,6 +959,8 @@ img {
     line-height: 1.8;
 }
 
+/* WORKSHOP: LAYOUT | Controls the gift box size, position, and spacing. */
+/* WORKSHOP: INTERACTIONS | Adjusts the hover transition and clickable behavior. */
 .gift-box {
     position: relative;
     width: 145px;
@@ -765,10 +970,13 @@ img {
     transition: transform .25s;
 }
 
+/* WORKSHOP: INTERACTIONS | Controls how much the gift box grows when hovered over. */
 .gift-box:hover {
     transform: scale(1.06);
 }
 
+/* WORKSHOP: COLORS | Change the main gift box color. */
+/* WORKSHOP: LAYOUT | Adjust the gift box's dimensions and position. */
 .gift-body {
     position: absolute;
     bottom: 0;
@@ -779,6 +987,8 @@ img {
     box-shadow: 0 10px 20px #5c1b251f;
 }
 
+/* WORKSHOP: COLORS | Change the color of the vertical ribbon on the gift box. */
+/* WORKSHOP: LAYOUT | Adjust the ribbon's width and position. */
 .gift-body::before {
     position: absolute;
     content: "";
@@ -788,6 +998,8 @@ img {
     background: var(--gold);
 }
 
+/* WORKSHOP: IMAGES | Controls the size, position, and shadow of the SVG bow decoration. */
+/* WORKSHOP: LAYOUT | Adjusts where the bow sits above the gift box. */
 .gift-bow {
     position: absolute;
     z-index: 5;
@@ -801,6 +1013,9 @@ img {
     filter: drop-shadow(0 2px 2px #8a682b20);
 }
 
+/* WORKSHOP: COLORS | Change the gift lid color. */
+/* WORKSHOP: LAYOUT | Adjust the lid's dimensions and position. */
+/* WORKSHOP: INTERACTIONS | Controls the lid movement when the gift is opened. */
 .gift-lid {
     position: absolute;
     z-index: 4;
@@ -814,15 +1029,21 @@ img {
     overflow: visible;
 }
 
+/* WORKSHOP: INTERACTIONS | Customize how the gift lid moves when the opened class is applied. */
 .gift-box.opened .gift-lid {
     transform: translate(30px, -55px) rotate(20deg);
 }
 
+/* WORKSHOP: FONTS | Customize the gift instruction text size. */
+/* WORKSHOP: COLORS | Change its color. */
 .gift-instruction {
     color: var(--muted);
     font-size: 12px;
 }
 
+/* WORKSHOP: LAYOUT | Controls the size, spacing, and alignment of the final gift message. */
+/* WORKSHOP: COLORS | Customize the message card background and shadow. */
+/* WORKSHOP: INTERACTIONS | The message is hidden until the show class is applied. */
 .final-gift-message {
     display: none;
     margin: 25px auto 0;
@@ -833,17 +1054,23 @@ img {
     box-shadow: 0 10px 30px #40302012;
 }
 
+/* WORKSHOP: INTERACTIONS | Displays the final message and applies its entrance animation. */
 .final-gift-message.show {
     display: block;
     animation: appear .5s ease;
 }
 
+/* WORKSHOP: FONTS | Customize the final message heading's font and size. */
+/* WORKSHOP: COLORS | Change the heading color. */
 .final-gift-message h3 {
     color: var(--red);
     font-family: var(--serif);
     font-size: 27px;
 }
 
+/* WORKSHOP: FONTS | Customize the final message paragraph size and line spacing. */
+/* WORKSHOP: COLORS | Change the paragraph text color. */
+/* WORKSHOP: LAYOUT | Adjust the spacing around the paragraph. */
 .final-gift-message p {
     margin: 10px 0;
     color: var(--muted);
@@ -851,6 +1078,7 @@ img {
     line-height: 1.7;
 }
 
+/* WORKSHOP: IMAGES | Adjust the size, spacing, and image fitting of the Snoopy image in the final message. */
 .final-gift-message img {
     width: 115px;
     height: 105px;
@@ -858,6 +1086,7 @@ img {
     object-fit: contain;
 }
 
+/* WORKSHOP: INTERACTIONS | Controls the entrance animation used by the final gift message and reward popup. */
 @keyframes appear {
     from {
         opacity: 0;
@@ -869,8 +1098,12 @@ img {
     }
 }
 
+
 /* HIDDEN SNOOPYS */
 
+/* WORKSHOP: IMAGES | Controls the size and appearance of the hidden Snoopy images. */
+/* WORKSHOP: LAYOUT | Adjusts the positioning of hidden Snoopy buttons. */
+/* WORKSHOP: INTERACTIONS | Controls their opacity and movement when hovered over or found. */
 .snoopy-hidden {
     position: absolute;
     z-index: 10;
@@ -883,50 +1116,61 @@ img {
     transition: opacity .2s, transform .2s;
 }
 
+/* WORKSHOP: IMAGES | Controls how each hidden Snoopy image fits inside its button. */
 .snoopy-hidden img {
     width: 100%;
     height: 100%;
     object-fit: contain;
 }
 
+/* WORKSHOP: INTERACTIONS | Makes hidden Snoopys easier to see when hovered over. */
 .snoopy-hidden:hover {
     opacity: 1;
     transform: scale(1.3);
 }
 
+/* WORKSHOP: INTERACTIONS | Changes the appearance of a Snoopy after it has been found. */
 .snoopy-hidden.found {
     opacity: .12;
     pointer-events: none;
     transform: scale(.6);
 }
 
+/* WORKSHOP: LAYOUT | Change the location of the hidden Snoopy on the home section. */
 .snoopy-home {
     top: 18%;
     right: 5%;
 }
 
+/* WORKSHOP: LAYOUT | Change the location of the hidden Snoopy on the letter section. */
 .snoopy-letter {
     bottom: 8%;
     left: 6%;
 }
 
+/* WORKSHOP: LAYOUT | Change the location of the hidden Snoopy on the memories section. */
 .snoopy-memories {
     top: 15%;
     right: 5%;
 }
 
+/* WORKSHOP: LAYOUT | Change the location of the hidden Snoopy on the reasons section. */
 .snoopy-reasons {
     top: 12%;
     left: 5%;
 }
 
+/* WORKSHOP: LAYOUT | Change the location of the hidden Snoopy on the gift section. */
 .snoopy-gift {
     top: 12%;
     right: 7%;
 }
 
+
 /* TREASURE TRACKER */
 
+/* WORKSHOP: LAYOUT | Controls the fixed position, size, and spacing of the treasure tracker. */
+/* WORKSHOP: COLORS | Customize its background, border, and shadow. */
 .treasure-tracker {
     position: fixed;
     z-index: 90;
@@ -942,12 +1186,17 @@ img {
     backdrop-filter: blur(10px);
 }
 
+/* WORKSHOP: FONTS | Customize the treasure tracker heading font and size. */
+/* WORKSHOP: COLORS | Change the heading color. */
 .tracker-title {
     color: var(--green);
     font-family: var(--serif);
     font-size: 16px;
 }
 
+/* WORKSHOP: FONTS | Customize the tracker count text size and weight. */
+/* WORKSHOP: COLORS | Change its color. */
+/* WORKSHOP: LAYOUT | Adjust the spacing around the count. */
 .tracker-count {
     margin: 5px 0;
     color: var(--red);
@@ -955,6 +1204,8 @@ img {
     font-weight: 800;
 }
 
+/* WORKSHOP: LAYOUT | Controls the height and shape of the treasure progress track. */
+/* WORKSHOP: COLORS | Change the empty progress track background. */
 .tracker-progress {
     height: 5px;
     overflow: hidden;
@@ -962,6 +1213,8 @@ img {
     background: #e9dfd1;
 }
 
+/* WORKSHOP: LAYOUT | Controls the size and shape of the filled treasure progress bar. */
+/* WORKSHOP: COLORS | Change the progress bar color. */
 #treasureProgress {
     width: 0%;
     height: 100%;
@@ -970,12 +1223,18 @@ img {
     transition: width .3s;
 }
 
+/* WORKSHOP: FONTS | Customize the treasure status message size. */
+/* WORKSHOP: COLORS | Change the status message color. */
+/* WORKSHOP: LAYOUT | Adjust the spacing around the status message. */
 #treasureStatus {
     margin: 8px 0;
     color: var(--muted);
     font-size: 10px;
 }
 
+/* WORKSHOP: FONTS | Customize the hint button text size and weight. */
+/* WORKSHOP: COLORS | Change its color. */
+/* WORKSHOP: INTERACTIONS | The button is used to reveal a treasure hunt hint. */
 .treasure-tracker button {
     border: 0;
     background: transparent;
@@ -985,8 +1244,12 @@ img {
     text-decoration: underline;
 }
 
+
 /* TREASURE REWARD */
 
+/* WORKSHOP: LAYOUT | Controls the full-screen reward popup's position and alignment. */
+/* WORKSHOP: COLORS | Change the dark overlay background. */
+/* WORKSHOP: INTERACTIONS | The active class makes the reward popup appear. */
 .treasure-overlay {
     position: fixed;
     inset: 0;
@@ -998,10 +1261,14 @@ img {
     background: #1d2b22d9;
 }
 
+/* WORKSHOP: INTERACTIONS | Displays the reward popup when its active class is applied. */
 .treasure-overlay.active {
     display: flex;
 }
 
+/* WORKSHOP: LAYOUT | Controls the reward card's width, spacing, and positioning. */
+/* WORKSHOP: COLORS | Customize the reward card background. */
+/* WORKSHOP: INTERACTIONS | Applies an entrance animation to the reward card. */
 .treasure-card {
     position: relative;
     width: min(100%, 430px);
@@ -1012,6 +1279,9 @@ img {
     animation: appear .4s ease;
 }
 
+/* WORKSHOP: LAYOUT | Positions the reward popup close button. */
+/* WORKSHOP: FONTS | Customize the close symbol size. */
+/* WORKSHOP: COLORS | Change its color. */
 .reward-close {
     position: absolute;
     top: 10px;
@@ -1022,6 +1292,7 @@ img {
     font-size: 30px;
 }
 
+/* WORKSHOP: IMAGES | Controls the size and placement of the Snoopy reward image. */
 .reward-snoopy {
     width: 115px;
     height: 105px;
@@ -1029,6 +1300,8 @@ img {
     object-fit: contain;
 }
 
+/* WORKSHOP: FONTS | Customize the reward popup heading font and size. */
+/* WORKSHOP: COLORS | Change the heading color. */
 .treasure-card h2 {
     color: var(--green);
     font-family: var(--serif);
@@ -1036,6 +1309,9 @@ img {
     font-weight: 400;
 }
 
+/* WORKSHOP: FONTS | Customize the reward popup paragraph size and line spacing. */
+/* WORKSHOP: COLORS | Change the paragraph text color. */
+/* WORKSHOP: LAYOUT | Adjust the spacing around the paragraph. */
 .treasure-card > p:not(.eyebrow) {
     margin: 12px 0;
     color: var(--muted);
@@ -1043,6 +1319,9 @@ img {
     line-height: 1.7;
 }
 
+/* WORKSHOP: LAYOUT | Controls the spacing and padding of the secret message. */
+/* WORKSHOP: COLORS | Change its background and text colors. */
+/* WORKSHOP: FONTS | Customize the secret message font and size. */
 .secret-message {
     margin: 20px 0;
     padding: 16px;
@@ -1053,8 +1332,11 @@ img {
     font-size: 17px;
 }
 
+
 /* SNOW */
 
+/* WORKSHOP: LAYOUT | Controls the full-screen snow container and keeps it above the page content. */
+/* WORKSHOP: INTERACTIONS | Prevents the snow animation from interfering with clicks on the website. */
 #snowContainer {
     position: fixed;
     inset: 0;
@@ -1063,6 +1345,10 @@ img {
     pointer-events: none;
 }
 
+/* WORKSHOP: FONTS | Customize the snowflake characters' size. */
+/* WORKSHOP: COLORS | Change the snowflake color and shadow. */
+/* WORKSHOP: LAYOUT | Controls where the snowflakes begin. */
+/* WORKSHOP: INTERACTIONS | Adjust the falling snow animation. */
 .snowflake {
     position: absolute;
     top: -15px;
@@ -1071,6 +1357,7 @@ img {
     animation: snowFall linear forwards;
 }
 
+/* WORKSHOP: INTERACTIONS | Controls how snowflakes fall down the screen and fade away. */
 @keyframes snowFall {
     to {
         transform: translateY(105vh) translateX(30px);
@@ -1078,8 +1365,12 @@ img {
     }
 }
 
+
 /* FOOTER */
 
+/* WORKSHOP: LAYOUT | Adjust the footer padding and alignment. */
+/* WORKSHOP: COLORS | Change the footer background and text colors. */
+/* WORKSHOP: FONTS | Customize the footer text size and line spacing. */
 footer {
     padding: 35px 20px;
     background: var(--green);
@@ -1089,8 +1380,11 @@ footer {
     line-height: 2;
 }
 
+
 /* GREEN AND WHITE CHRISTMAS PLAID BACKGROUND */
 
+/* WORKSHOP: COLORS | Change the plaid colors by editing the rgba values in the gradients. */
+/* WORKSHOP: LAYOUT | Adjust the plaid pattern spacing by changing the gradient positions and background size. */
 #mainContent {
     background-color: #f8faf4;
     background-image:
@@ -1130,8 +1424,10 @@ footer {
     background-size: 150px 150px;
 }
 
+
 /* RESPONSIVE */
 
+/* WORKSHOP: LAYOUT | Tablet styles. Adjust these values to change how the website looks on medium-sized screens. */
 @media (max-width: 850px) {
     .navbar {
         flex-wrap: wrap;
@@ -1165,6 +1461,7 @@ footer {
     }
 }
 
+/* WORKSHOP: LAYOUT | Mobile styles. Adjust these values to change how the website looks on smaller screens. */
 @media (max-width: 600px) {
     .navbar {
         gap: 10px;
@@ -1277,8 +1574,7 @@ footer {
     }
 }
 
-/* REDUCED MOTION - KEPT SEPARATE FROM THE FLIP CARD STYLES */
-
+/* WORKSHOP: INTERACTIONS | Respects the visitor's reduced-motion accessibility preference by minimizing animations and transitions. */
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
