@@ -24,7 +24,9 @@ function clearPassword() {
     updatePasswordDots();
 
     const message = document.getElementById("passwordMessage");
-    message.textContent = "Hint: a very Christmas-y date 🎄";
+    if (message) {
+        message.textContent = "Hint: a very Christmas-y date 🎄";
+    }
 }
 
 function updatePasswordDots() {
@@ -41,7 +43,10 @@ function checkPassword() {
     if (enteredPassword === correctPassword) {
         unlockSite();
     } else {
-        message.textContent = "Oops! Try again ♡";
+        if (message) {
+            message.textContent = "Oops! Try again ♡";
+        }
+
         enteredPassword = "";
         updatePasswordDots();
     }
@@ -90,8 +95,10 @@ function unlockSite() {
         burst.classList.remove("active");
         burst.classList.remove("fade-out");
         lock.style.display = "none";
+
         startSnow();
         initializeNavigation();
+        initializeTreasureHunt();
         updateReasonProgress();
     }, 3500);
 }
@@ -126,7 +133,6 @@ function createFlowerBloom() {
         img.style.animationDelay = `${Math.random() * 0.8}s`;
         img.style.width = `${65 + Math.random() * 35}px`;
         img.style.height = img.style.width;
-        img.style.transform = `rotate(${Math.random() * 35 - 17}deg)`;
 
         burst.appendChild(img);
     }
@@ -168,7 +174,7 @@ function toggleMusic() {
     const music = document.getElementById("backgroundMusic");
     const button = document.getElementById("musicButton");
 
-    if (!music) return;
+    if (!music || !button) return;
 
     if (musicPlaying) {
         music.pause();
@@ -305,20 +311,28 @@ function openMemory(image) {
     const lightbox = document.getElementById("memoryLightbox");
     const lightboxImage = document.getElementById("lightboxImage");
 
+    if (!lightbox || !lightboxImage) return;
+
     lightboxImage.src = image.src;
     lightbox.classList.add("active");
 }
 
 function closeMemory(event) {
-    if (event && event.target.id !== "memoryLightbox" &&
-        !event.target.classList.contains("lightbox-close")) {
+    if (
+        event &&
+        event.target.id !== "memoryLightbox" &&
+        !event.target.classList.contains("lightbox-close")
+    ) {
         return;
     }
 
     const lightbox = document.getElementById("memoryLightbox");
+    const lightboxImage = document.getElementById("lightboxImage");
+
+    if (!lightbox || !lightboxImage) return;
 
     lightbox.classList.remove("active");
-    document.getElementById("lightboxImage").src = "";
+    lightboxImage.src = "";
 }
 
 
@@ -337,12 +351,24 @@ function updateReasonProgress() {
     message.textContent = "And there are still a million more.";
 }
 
+/* REASONS CARD FLIP */
+
+function flipReason(card) {
+    if (!card) return;
+
+    const isFlipped = card.classList.toggle("flipped");
+
+    card.setAttribute("aria-pressed", isFlipped);
+}
+
 
 /* FINAL GIFT */
 
 function openFinalGift() {
     const gift = document.querySelector(".gift-box");
     const message = document.getElementById("finalGiftMessage");
+
+    if (!gift || !message) return;
 
     gift.classList.add("opened");
     message.classList.add("show");
@@ -356,8 +382,12 @@ document.addEventListener("keydown", function(event) {
         closeTreasureReward();
 
         const lightbox = document.getElementById("memoryLightbox");
+
         if (lightbox) {
             lightbox.classList.remove("active");
+
+            const image = document.getElementById("lightboxImage");
+            if (image) image.src = "";
         }
     }
 });

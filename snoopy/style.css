@@ -53,9 +53,7 @@ img {
     display: none !important;
 }
 
-/* ==============================
-   PASSWORD SCREEN
-   ============================== */
+/* PASSWORD SCREEN */
 
 .lock-screen {
     position: fixed;
@@ -191,9 +189,7 @@ img {
     transform: translateY(-2px);
 }
 
-/* ==============================
-   UNLOCK ANIMATION
-   ============================== */
+/* UNLOCK ANIMATION */
 
 .flower-burst {
     position: fixed;
@@ -250,13 +246,13 @@ img {
 }
 
 #mainContent {
+    position: relative;
+    min-height: 100vh;
     opacity: 1;
     transition: opacity 1.4s ease;
 }
 
-/* ==============================
-   NAVIGATION
-   ============================== */
+/* NAVIGATION */
 
 .navbar {
     position: sticky;
@@ -296,7 +292,8 @@ img {
     transition: color .2s;
 }
 
-.nav-links a:hover {
+.nav-links a:hover,
+.nav-links a.active {
     color: var(--red);
 }
 
@@ -315,9 +312,7 @@ img {
     background: var(--light-green);
 }
 
-/* ==============================
-   GENERAL SECTIONS
-   ============================== */
+/* GENERAL SECTIONS */
 
 .page {
     position: relative;
@@ -344,9 +339,7 @@ img {
     font-size: 14px;
 }
 
-/* ==============================
-   HOME
-   ============================== */
+/* HOME */
 
 .home-section {
     min-height: 650px;
@@ -356,7 +349,7 @@ img {
     gap: 55px;
     background:
         radial-gradient(circle at 10% 80%, #e7eee4 0, transparent 28%),
-        var(--cream);
+        transparent;
 }
 
 .home-content {
@@ -434,24 +427,10 @@ img {
     font-size: 12px;
 }
 
-.section-decoration {
-    position: absolute;
-    color: var(--gold);
-    font-size: 50px;
-    opacity: .6;
-}
-
-.decoration-home {
-    bottom: 45px;
-    left: 5%;
-}
-
-/* ==============================
-   LETTER
-   ============================== */
+/* LETTER */
 
 .letter-section {
-    background: var(--light-green);
+    background: rgba(231, 238, 228, .88);
 }
 
 .letter-card {
@@ -501,12 +480,10 @@ img {
     font-size: 15px;
 }
 
-/* ==============================
-   MEMORIES
-   ============================== */
+/* MEMORIES */
 
 .memories-section {
-    background: var(--cream);
+    background: rgba(251, 246, 233, .88);
 }
 
 .scrapbook {
@@ -557,9 +534,7 @@ img {
     text-align: center;
 }
 
-/* ==============================
-   LIGHTBOX
-   ============================== */
+/* LIGHTBOX */
 
 .lightbox {
     position: fixed;
@@ -596,55 +571,145 @@ img {
     font-size: 40px;
 }
 
-/* ==============================
-   REASONS
-   ============================== */
+/* REASONS SECTION */
 
 .reasons-section {
-    background: #f3e9dd;
+    background: transparent;
 }
 
 .reasons-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px;
-    max-width: 1000px;
+    gap: 22px;
+    max-width: 1200px;
     margin: auto;
 }
 
+/* FLIP CARD */
+
 .reason-card {
-    min-height: 175px;
-    padding: 25px;
-    background: var(--white);
-    border: 1px solid #eadbca;
-    border-radius: 14px;
-    transition: transform .2s;
+    position: relative;
+    min-width: 0;
+    height: 255px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    border-radius: 20px;
+    perspective: 1200px;
+    -webkit-perspective: 1200px;
+    cursor: pointer;
+    outline: none;
 }
 
-.reason-card:hover {
-    transform: translateY(-5px);
+.reason-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    -webkit-transform-style: preserve-3d;
+    transition: transform .75s cubic-bezier(.2, .7, .3, 1);
 }
 
-.reason-card span {
+.reason-card.flipped .reason-card-inner {
+    transform: rotateY(180deg);
+    -webkit-transform: rotateY(180deg);
+}
+
+.reason-front,
+.reason-back {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-radius: 20px;
+    border: 1px solid #e8ddca;
+    background: #fffdf8;
+    box-shadow: 0 5px 15px rgba(36, 84, 59, .08);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.reason-front {
+    transform: rotateY(0deg);
+    -webkit-transform: rotateY(0deg);
+}
+
+.reason-front span {
     color: var(--red);
-    font-size: 11px;
     font-weight: 800;
-    letter-spacing: 2px;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
 }
 
-.reason-card h3 {
-    margin: 13px 0 8px;
-    color: var(--green);
+.reason-front h3,
+.reason-back h3 {
     font-family: var(--serif);
-    font-size: 23px;
+    color: var(--green);
+    font-size: 27px;
+    margin: 0 0 12px;
     font-weight: 400;
 }
 
-.reason-card p {
+.reason-front p,
+.reason-back p {
     color: var(--muted);
-    font-size: 13px;
-    line-height: 1.7;
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 0;
 }
+
+.reason-front small {
+    color: var(--red);
+    font-size: 11px;
+    margin-top: 18px;
+    letter-spacing: 1px;
+}
+
+.reason-back {
+    transform: rotateY(180deg);
+    -webkit-transform: rotateY(180deg);
+    align-items: center;
+    text-align: center;
+    background: var(--green);
+    border-color: var(--green);
+}
+
+.reason-back span {
+    color: #f3d78d;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.reason-back h3 {
+    color: var(--white);
+}
+
+.reason-back p {
+    color: #f1eee4;
+    font-size: 15px;
+}
+
+.reason-back small {
+    color: #f3d78d;
+    margin-top: 18px;
+    font-size: 17px;
+}
+
+.reason-card:hover .reason-front,
+.reason-card:hover .reason-back {
+    box-shadow: 0 10px 25px rgba(36, 84, 59, .16);
+}
+
+.reason-card:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 5px;
+}
+
+/* REASONS PROGRESS */
 
 .reason-progress {
     max-width: 420px;
@@ -669,18 +734,14 @@ img {
     border-radius: 10px;
 }
 
-/* ==============================
-   GIFT
-   ============================== */
+/* GIFT */
 
 .gift-section {
     min-height: 600px;
     display: flex;
     align-items: center;
     justify-content: center;
-    background:
-        radial-gradient(circle at 85% 20%, #e7eee4 0, transparent 30%),
-        var(--cream);
+    background: rgba(251, 246, 233, .9);
     text-align: center;
 }
 
@@ -727,8 +788,6 @@ img {
     background: var(--gold);
 }
 
-
-
 .gift-bow {
     position: absolute;
     z-index: 5;
@@ -742,7 +801,6 @@ img {
     filter: drop-shadow(0 2px 2px #8a682b20);
 }
 
-
 .gift-lid {
     position: absolute;
     z-index: 4;
@@ -755,8 +813,6 @@ img {
     transition: transform .5s;
     overflow: visible;
 }
-
-
 
 .gift-box.opened .gift-lid {
     transform: translate(30px, -55px) rotate(20deg);
@@ -813,9 +869,7 @@ img {
     }
 }
 
-/* ==============================
-   HIDDEN SNOOPYS
-   ============================== */
+/* HIDDEN SNOOPYS */
 
 .snoopy-hidden {
     position: absolute;
@@ -871,9 +925,7 @@ img {
     right: 7%;
 }
 
-/* ==============================
-   TREASURE TRACKER
-   ============================== */
+/* TREASURE TRACKER */
 
 .treasure-tracker {
     position: fixed;
@@ -933,9 +985,7 @@ img {
     text-decoration: underline;
 }
 
-/* ==============================
-   TREASURE REWARD
-   ============================== */
+/* TREASURE REWARD */
 
 .treasure-overlay {
     position: fixed;
@@ -1003,9 +1053,7 @@ img {
     font-size: 17px;
 }
 
-/* ==============================
-   SNOW
-   ============================== */
+/* SNOW */
 
 #snowContainer {
     position: fixed;
@@ -1030,9 +1078,7 @@ img {
     }
 }
 
-/* ==============================
-   FOOTER
-   ============================== */
+/* FOOTER */
 
 footer {
     padding: 35px 20px;
@@ -1043,9 +1089,48 @@ footer {
     line-height: 2;
 }
 
-/* ==============================
-   RESPONSIVE
-   ============================== */
+/* GREEN AND WHITE CHRISTMAS PLAID BACKGROUND */
+
+#mainContent {
+    background-color: #f8faf4;
+    background-image:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            transparent 35px,
+            rgba(36, 84, 59, .12) 35px,
+            rgba(36, 84, 59, .12) 43px,
+            transparent 43px,
+            transparent 75px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            transparent 0px,
+            transparent 35px,
+            rgba(36, 84, 59, .12) 35px,
+            rgba(36, 84, 59, .12) 43px,
+            transparent 43px,
+            transparent 75px
+        ),
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            transparent 72px,
+            rgba(255, 255, 255, .75) 72px,
+            rgba(255, 255, 255, .75) 78px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            transparent 0px,
+            transparent 72px,
+            rgba(255, 255, 255, .75) 72px,
+            rgba(255, 255, 255, .75) 78px
+        );
+    background-attachment: fixed;
+    background-size: 150px 150px;
+}
+
+/* RESPONSIVE */
 
 @media (max-width: 850px) {
     .navbar {
@@ -1145,7 +1230,22 @@ footer {
     }
 
     .reason-card {
-        min-height: auto;
+        height: 235px;
+    }
+
+    .reason-front,
+    .reason-back {
+        padding: 28px 24px;
+    }
+
+    .reason-front h3,
+    .reason-back h3 {
+        font-size: 25px;
+    }
+
+    .reason-front p,
+    .reason-back p {
+        font-size: 15px;
     }
 
     .treasure-tracker {
@@ -1176,6 +1276,8 @@ footer {
         min-height: 550px;
     }
 }
+
+/* REDUCED MOTION - KEPT SEPARATE FROM THE FLIP CARD STYLES */
 
 @media (prefers-reduced-motion: reduce) {
     *,

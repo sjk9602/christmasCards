@@ -10,13 +10,12 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
-
 <body>
 
     <!-- PASSWORD SCREEN -->
     <section id="lockScreen" class="lock-screen">
         <div class="lock-card">
-            <div class="lock-decoration">❄️</div>
+            <div class="lock-decoration"></div>
             <img src="images/snoopy-lights.png" class="lock-snoopy" alt="Snoopy with Christmas lights">
 
             <p class="eyebrow">A LITTLE CHRISTMAS SURPRISE</p>
@@ -45,18 +44,17 @@
                 <button class="key-special" onclick="checkPassword()">↵</button>
             </div>
 
-            <p id="passwordMessage" class="password-message">Hint: a very Christmas-y date 🎄</p>
+            <p id="passwordMessage" class="password-message">Hint: a very Christmas-y date</p>
             <button class="unlock-button" onclick="checkPassword()">Unlock your surprise ♡</button>
         </div>
     </section>
 
-    <!-- FULL SCREEN UNLOCK ANIMATION -->
+    <!-- UNLOCK ANIMATION -->
     <div id="flowerBurst" class="flower-burst"></div>
 
     <!-- MAIN WEBSITE -->
     <div id="mainContent" class="hidden">
 
-        <!-- SNOW -->
         <div id="snowContainer"></div>
 
         <!-- NAVIGATION -->
@@ -76,9 +74,9 @@
             </button>
         </nav>
 
-        <!-- HOME -->
         <main>
 
+            <!-- HOME -->
             <section id="home" class="page home-section">
                 <div class="home-content">
                     <p class="eyebrow">MERRY CHRISTMAS ♡</p>
@@ -89,7 +87,6 @@
                     </p>
 
                     <a href="#letter" class="primary-button">Open your letter ↓</a>
-
                     <div class="home-note">made with love, just for you ♡</div>
                 </div>
 
@@ -107,8 +104,6 @@
                     aria-label="Find hidden Snoopy">
                     <img src="images/snoopy-doghouse.png" alt="">
                 </button>
-
-                <div class="section-decoration decoration-home">✳</div>
             </section>
 
             <!-- LETTER -->
@@ -219,41 +214,121 @@
                 </div>
 
                 <div class="reasons-grid">
-                    <div class="reason-card">
-                        <span>01</span>
-                        <h3>Your smile</h3>
-                        <p>It makes even an ordinary day feel a little brighter.</p>
+
+                    <div class="reason-card" onclick="flipReason(this)"
+                        role="button" tabindex="0" aria-pressed="false"
+                        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();flipReason(this)}">
+                        <div class="reason-card-inner">
+                            <div class="reason-front">
+                                <span>01</span>
+                                <h3>Your smile</h3>
+                                <p>It makes even an ordinary day feel a little brighter.</p>
+                                <small>click to flip ♡</small>
+                            </div>
+                            <div class="reason-back">
+                                <span>♡</span>
+                                <h3>A little reminder</h3>
+                                <p>Your smile has a way of making everything feel better. Never stop sharing it.</p>
+                                <small>♡</small>
+                            </div>
+                        </div>
                     </div>
 
-                    <div class="reason-card">
-                        <span>02</span>
-                        <h3>Your kindness</h3>
-                        <p>You have a way of making people feel cared for.</p>
+                    <div class="reason-card" onclick="flipReason(this)"
+                        role="button" tabindex="0" aria-pressed="false"
+                        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();flipReason(this)}">
+                        <div class="reason-card-inner">
+                            <div class="reason-front">
+                                <span>02</span>
+                                <h3>Your kindness</h3>
+                                <p>You have a way of making people feel cared for.</p>
+                                <small>click to flip ♡</small>
+                            </div>
+                            <div class="reason-back">
+                                <span>♡</span>
+                                <h3>Never change</h3>
+                                <p>The kindness you show others makes a bigger difference than you realize.</p>
+                                <small>♡</small>
+                            </div>
+                        </div>
                     </div>
 
-                    <div class="reason-card">
-                        <span>03</span>
-                        <h3>Your humor</h3>
-                        <p>You always find a way to make me laugh.</p>
+                    <div class="reason-card" onclick="flipReason(this)"
+                        role="button" tabindex="0" aria-pressed="false"
+                        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();flipReason(this)}">
+                        <div class="reason-card-inner">
+                            <div class="reason-front">
+                                <span>03</span>
+                                <h3>Your humor</h3>
+                                <p>You always find a way to make me laugh.</p>
+                                <small>click to flip ♡</small>
+                            </div>
+                            <div class="reason-back">
+                                <span>♡</span>
+                                <h3>Keep laughing</h3>
+                                <p>Even the most ordinary days become memorable when there's laughter involved.</p>
+                                <small>♡</small>
+                            </div>
+                        </div>
                     </div>
 
-                    <div class="reason-card">
-                        <span>04</span>
-                        <h3>The little things</h3>
-                        <p>It's the small moments that end up meaning the most.</p>
+                    <div class="reason-card" onclick="flipReason(this)"
+                        role="button" tabindex="0" aria-pressed="false"
+                        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();flipReason(this)}">
+                        <div class="reason-card-inner">
+                            <div class="reason-front">
+                                <span>04</span>
+                                <h3>The little things</h3>
+                                <p>It's the small moments that end up meaning the most.</p>
+                                <small>click to flip ♡</small>
+                            </div>
+                            <div class="reason-back">
+                                <span>♡</span>
+                                <h3>It's the details</h3>
+                                <p>It's the little conversations, random laughs, and everyday moments that I treasure.</p>
+                                <small>♡</small>
+                            </div>
+                        </div>
                     </div>
 
-                    <div class="reason-card">
-                        <span>05</span>
-                        <h3>Being you</h3>
-                        <p>There's no one else quite like you.</p>
+                    <div class="reason-card" onclick="flipReason(this)"
+                        role="button" tabindex="0" aria-pressed="false"
+                        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();flipReason(this)}">
+                        <div class="reason-card-inner">
+                            <div class="reason-front">
+                                <span>05</span>
+                                <h3>Being you</h3>
+                                <p>There's no one else quite like you.</p>
+                                <small>click to flip ♡</small>
+                            </div>
+                            <div class="reason-back">
+                                <span>♡</span>
+                                <h3>Just as you are</h3>
+                                <p>You don't have to be anyone else. You're already someone worth appreciating.</p>
+                                <small>♡</small>
+                            </div>
+                        </div>
                     </div>
 
-                    <div class="reason-card">
-                        <span>06</span>
-                        <h3>Our memories</h3>
-                        <p>I'm grateful for every moment we've shared.</p>
+                    <div class="reason-card" onclick="flipReason(this)"
+                        role="button" tabindex="0" aria-pressed="false"
+                        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();flipReason(this)}">
+                        <div class="reason-card-inner">
+                            <div class="reason-front">
+                                <span>06</span>
+                                <h3>Our memories</h3>
+                                <p>I'm grateful for every moment we've shared.</p>
+                                <small>click to flip ♡</small>
+                            </div>
+                            <div class="reason-back">
+                                <span>♡</span>
+                                <h3>More to come</h3>
+                                <p>I'm so grateful for the memories we've made, and I can't wait for all the ones still ahead.</p>
+                                <small>♡</small>
+                            </div>
+                        </div>
                     </div>
+
                 </div>
 
                 <div class="reason-progress">
@@ -283,70 +358,39 @@
                         Thank you for being you.
                     </p>
 
-                    
-                <div class="gift-box" onclick="openFinalGift()">
-                    <div class="gift-lid">
-                        <svg class="gift-bow" viewBox="0 0 200 150"
-                            xmlns="http://www.w3.org/2000/svg"
-                            aria-hidden="true">
-
-                            <defs>
-                                <linearGradient id="goldRibbon" x1="0" y1="0" x2="1" y2="1">
-                                    <stop offset="0%" stop-color="#f5e4b3"/>
-                                    <stop offset="50%" stop-color="#d9b65d"/>
-                                    <stop offset="100%" stop-color="#b99242"/>
-                                </linearGradient>
-                            </defs>
-
-                            <g fill="none" stroke="url(#goldRibbon)"
-                            stroke-width="3.5" stroke-linecap="round"
-                            stroke-linejoin="round">
-
-                                <!-- Left loop -->
-                                <path d="M100 55 C82 34 57 13 34 23
-                                        C10 33 15 62 39 73
-                                        C62 84 84 72 100 55"/>
-
-                                <path d="M99 58 C77 43 53 28 34 35
-                                        C18 43 26 65 45 69
-                                        C67 75 85 66 99 58"/>
-
-                                <!-- Right loop -->
-                                <path d="M100 55 C118 34 143 13 166 23
-                                        C190 33 185 62 161 73
-                                        C138 84 116 72 100 55"/>
-
-                                <path d="M101 58 C123 43 147 28 166 35
-                                        C182 43 174 65 155 69
-                                        C133 75 115 66 101 58"/>
-
-                                <!-- Flowing left tail -->
-                                <path d="M94 61 C80 81 78 102 72 119
-                                        C68 131 61 136 54 142"/>
-
-                                <path d="M98 65 C91 87 92 105 84 119
-                                        C79 131 73 139 70 145"/>
-
-                                <!-- Flowing right tail -->
-                                <path d="M106 61 C120 81 122 102 128 119
-                                        C132 131 139 136 146 142"/>
-
-                                <path d="M102 65 C109 87 108 105 116 119
-                                        C121 131 127 139 130 145"/>
-
-                                <!-- Center knot details -->
-                                <path d="M91 54 Q100 44 109 54 Q112 62 100 67
-                                        Q88 62 91 54Z"
-                                    fill="url(#goldRibbon)" stroke-width="2.5"/>
-                            </g>
-                        </svg>
+                    <div class="gift-box" onclick="openFinalGift()">
+                        <div class="gift-lid">
+                            <svg class="gift-bow" viewBox="0 0 200 150"
+                                xmlns="http://www.w3.org/2000/svg"
+                                aria-hidden="true">
+                                <defs>
+                                    <linearGradient id="goldRibbon" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#f5e4b3"/>
+                                        <stop offset="50%" stop-color="#d9b65d"/>
+                                        <stop offset="100%" stop-color="#b99242"/>
+                                    </linearGradient>
+                                </defs>
+                                <g fill="none" stroke="url(#goldRibbon)"
+                                    stroke-width="3.5" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M100 55 C82 34 57 13 34 23 C10 33 15 62 39 73 C62 84 84 72 100 55"/>
+                                    <path d="M99 58 C77 43 53 28 34 35 C18 43 26 65 45 69 C67 75 85 66 99 58"/>
+                                    <path d="M100 55 C118 34 143 13 166 23 C190 33 185 62 161 73 C138 84 116 72 100 55"/>
+                                    <path d="M101 58 C123 43 147 28 166 35 C182 43 174 65 155 69 C133 75 115 66 101 58"/>
+                                    <path d="M94 61 C80 81 78 102 72 119 C68 131 61 136 54 142"/>
+                                    <path d="M98 65 C91 87 92 105 84 119 C79 131 73 139 70 145"/>
+                                    <path d="M106 61 C120 81 122 102 128 119 C132 131 139 136 146 142"/>
+                                    <path d="M102 65 C109 87 108 105 116 119 C121 131 127 139 130 145"/>
+                                    <path d="M91 54 Q100 44 109 54 Q112 62 100 67 Q88 62 91 54Z"
+                                        fill="url(#goldRibbon)" stroke-width="2.5"/>
+                                </g>
+                            </svg>
+                        </div>
+                        <div class="gift-body"></div>
                     </div>
 
-                    <div class="gift-body"></div>
-                </div>
-
-
                     <p class="gift-instruction">Tap the present to open it!</p>
+
                     <div id="finalGiftMessage" class="final-gift-message">
                         <h3>Merry Christmas! ♡</h3>
                         <p>
@@ -397,13 +441,11 @@
             </div>
         </div>
 
-        <!-- FOOTER -->
         <footer>
             <p>made with love and a little christmas magic ♡</p>
             <p>Merry Christmas</p>
         </footer>
 
-        <!-- AUDIO -->
         <audio id="backgroundMusic" loop>
             <source src="images/magic-lights.mp3" type="audio/mpeg">
         </audio>
