@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Advent Calendar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Courgette&family=Fredoka:wght@400;500;600;700&family=Leckerli+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="calendar-page">
+    <div class="lights" aria-hidden="true"></div>
+
+    <main class="page">
+        <div class="layout">
+
+            <!-- left: photos (swap in your own files in assets/) -->
+            <aside class="side">
+                <figure class="polaroid" style="--tilt:-4deg">
+                    <img src="assets/photo1.jpg" alt="">
+                    <figcaption>us, last winter</figcaption>
+                </figure>
+                <figure class="polaroid" style="--tilt:3deg">
+                    <img src="assets/photo2.jpg" alt="">
+                    <figcaption>our favorite day</figcaption>
+                </figure>
+            </aside>
+
+            <section class="cal">
+                <span class="tag">25 little surprises</span>
+
+                <div class="banner">
+                    <h1>Your advent<br>calendar</h1>
+                    <p class="subtitle">Pick a gift and see what's inside.</p>
+                </div>
+
+                <div class="tree" id="tree">
+                    <img src="assets/advent-tree.svg" alt="A Christmas tree made of wrapped gifts">
+                </div>
+
+                <div class="note">
+                    <p class="hint">&#10022; TAP A GIFT TO OPEN &#10022;</p>
+                    <p class="status" id="status" aria-live="polite"></p>
+                    <p class="footer-note">made with a little extra Christmas magic &#9825;</p>
+                    <a class="back" href="index.html">&#8592; back to the envelope</a>
+                </div>
+            </section>
+
+            <!-- right: note + one more photo -->
+            <aside class="side">
+                <div class="note-card">
+                    <h3>Before you start...</h3>
+                    <p>Suhani, I made this so every day of December has a little something to look forward to. Open one gift a day, no peeking ahead!</p>
+                    <p>Each one is a tiny reminder of how much I love you. I hope they make you smile as much as you make me.</p>
+                    <p class="note-sign">with love, Raiaa</p>
+                </div>
+                <figure class="polaroid" style="--tilt:-3deg">
+                    <img src="assets/photo3.jpg" alt="">
+                    <figcaption>silly christmas photo</figcaption>
+                </figure>
+            </aside>
+
+        </div>
+    </main>
+
+    <dialog id="gift-dialog" aria-labelledby="gift-title">
+        <div class="paper">
+            <form method="dialog"><button class="x" aria-label="Close">&times;</button></form>
+            <p class="paper-day" id="gift-day"></p>
+            <h2 id="gift-title"></h2>
+            <p id="gift-message"></p>
+            <p class="paper-heart">&#9825;</p>
+            <p class="sign">with love, Raiaa</p>
+            <button type="button" class="back-btn" id="gift-close">&#8592; Back to my calendar</button>
+        </div>
+    </dialog>
+    <script src="script.js"></script>
+</body>
+</html>
