@@ -11,13 +11,16 @@
 </head>
 <body>
   <main class="site-shell">
+    <!-- WORKSHOP: LAYOUT | Main screens and page order -->
     <!-- SCREEN 1: The gift waiting to be opened -->
     <section class="screen gift-screen active" id="giftScreen">
       <div class="snow snow-one">❄</div><div class="snow snow-two">🎄</div><div class="snow snow-three">✦</div>
       <p class="eyebrow">A LITTLE SOMETHING FOR YOU</p>
+      <!-- WORKSHOP: TEXT | Edit headings, greetings, and messages in this screen -->
       <h1>You've got a<br><span>Christmas gift!</span> ✨</h1>
       <p class="intro">Made with love, just for you.</p>
 
+      <!-- WORKSHOP: INTERACTIONS | Gift-opening button is connected in script.js -->
       <button class="gift-button" id="openGift" aria-label="Open your Christmas gift">
         <span class="gift-bow">🎀</span>
         <span class="gift-box"><span class="gift-ribbon"></span></span>
@@ -37,6 +40,7 @@
         <article class="letter paper">
           <div class="tape"></div>
           <p class="handwritten small-heading">Dear <span data-edit="recipient">favorite person</span>,</p>
+          <!-- WORKSHOP: TEXT | Personalize the letter and signature -->
           <p class="letter-copy" data-edit="letter">
             I hope your Christmas is filled with all the happiness you bring to the people around you.
             Thank you for the laughs, the little moments, and all the memories we've made.
@@ -49,6 +53,7 @@
 
         <div class="photo-stack">
           <figure class="polaroid tilt-left">
+            <!-- WORKSHOP: IMAGES | Replace image paths with your own photos -->
             <img src="images/photo-1.jpg" alt="Replace with your favorite photo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
             <span class="photo-placeholder">📷<small>Add photo 1</small></span>
             <figcaption data-edit="caption1">favorite memory</figcaption>
@@ -141,6 +146,7 @@
       <button class="continue-button" id="backToGift">Back to your gift <span>↻</span></button>
     </section>
   </main>
+  <!-- WORKSHOP: MEDIA | Add or change audio/video elements and their file paths here if needed -->
   <script src="script.js"></script>
 </body>
 </html>

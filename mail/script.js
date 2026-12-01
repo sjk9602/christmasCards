@@ -1,3 +1,5 @@
+// WORKSHOP: IMAGES | Change image filenames and image paths used by this project.
+// WORKSHOP: TEXT | Edit the messages, labels, prompts, and other words shown to visitors.
 const screens = {
   gift: document.getElementById("giftScreen"),
   scrapbook: document.getElementById("scrapbookScreen"),
@@ -6,6 +8,7 @@ const screens = {
   cake: document.getElementById("cakeScreen"),
   final: document.getElementById("finalScreen")
 };
+// WORKSHOP: INTERACTIONS | Customize button actions, navigation, popups, animations, and other behavior.
 function showScreen(name) {
   Object.values(screens).forEach(screen => screen.classList.remove("active"));
   screens[name].classList.add("active");
@@ -62,3 +65,5 @@ candles.forEach(candle => candle.addEventListener("click", () => {
     document.getElementById("toFinal").disabled = false;
   }
 }));
+
+// WORKSHOP: MEDIA | Update audio/video playback behavior here when the project uses media controls.
