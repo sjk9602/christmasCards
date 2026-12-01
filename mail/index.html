@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Little Christmas Gift</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Patrick+Hand&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <main class="site-shell">
+    <!-- SCREEN 1: The gift waiting to be opened -->
+    <section class="screen gift-screen active" id="giftScreen">
+      <div class="snow snow-one">❄</div><div class="snow snow-two">🎄</div><div class="snow snow-three">✦</div>
+      <p class="eyebrow">A LITTLE SOMETHING FOR YOU</p>
+      <h1>You've got a<br><span>Christmas gift!</span> ✨</h1>
+      <p class="intro">Made with love, just for you.</p>
+
+      <button class="gift-button" id="openGift" aria-label="Open your Christmas gift">
+        <span class="gift-bow">🎀</span>
+        <span class="gift-box"><span class="gift-ribbon"></span></span>
+        <span class="gift-hint">tap to open</span>
+      </button>
+      <p class="tiny-note">P.S. This gift is best opened with a little holiday cheer ☃️</p>
+    </section>
+
+    <!-- SCREEN 2: The scrapbook / letter -->
+    <section class="screen scrapbook-screen" id="scrapbookScreen">
+      <header class="page-heading">
+        <span class="mini-label">A CHRISTMAS KEEPSAKE</span>
+        <h2>A few of my favorite<br><em>memories with you</em> ♡</h2>
+      </header>
+
+      <div class="scrapbook">
+        <article class="letter paper">
+          <div class="tape"></div>
+          <p class="handwritten small-heading">Dear <span data-edit="recipient">favorite person</span>,</p>
+          <p class="letter-copy" data-edit="letter">
+            I hope your Christmas is filled with all the happiness you bring to the people around you.
+            Thank you for the laughs, the little moments, and all the memories we've made.
+            I'm so lucky to have you in my life. Here's to many more moments together!
+          </p>
+          <p class="handwritten signature">With lots of love, <span data-edit="sender">Your person</span> ♡</p>
+          <span class="doodle doodle-star">✧</span>
+          <span class="doodle doodle-heart">♡</span>
+        </article>
+
+        <div class="photo-stack">
+          <figure class="polaroid tilt-left">
+            <img src="images/photo-1.jpg" alt="Replace with your favorite photo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+            <span class="photo-placeholder">📷<small>Add photo 1</small></span>
+            <figcaption data-edit="caption1">favorite memory</figcaption>
+          </figure>
+          <figure class="polaroid tilt-right">
+            <img src="images/photo-2.jpg" alt="Replace with another favorite photo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+            <span class="photo-placeholder">📷<small>Add photo 2</small></span>
+            <figcaption data-edit="caption2">one for the books</figcaption>
+          </figure>
+        </div>
+
+        <div class="memory-strip">
+          <div class="film-photo"><img src="images/photo-3.jpg" alt="Replace with a memory photo" onerror="this.style.display='none'"><span>♡</span></div>
+          <div class="film-photo"><img src="images/photo-4.jpg" alt="Replace with a memory photo" onerror="this.style.display='none'"><span>♡</span></div>
+          <div class="film-photo"><img src="images/photo-5.jpg" alt="Replace with a memory photo" onerror="this.style.display='none'"><span>♡</span></div>
+        </div>
+        <p class="memory-caption handwritten" data-edit="memoryNote">little moments, big memories ✨</p>
+      </div>
+      <button class="continue-button" id="toMemories">Continue <span>→</span></button>
+    </section>
+
+
+    <section class="screen memories-screen" id="memoriesScreen">
+      <header class="page-heading">
+        <span class="mini-label">LITTLE MOMENTS, BIG MEMORIES</span>
+        <h2>Our <em>memory lane</em> ♡</h2>
+        <p class="heading-note">some moments I wish I could relive</p>
+      </header>
+      <div class="memory-page">
+        <div class="memory-heading handwritten">a collection of us ✧</div>
+        <div class="memory-grid">
+          <figure class="memory-card memory-wide"><img src="images/photo-6.jpg" alt="Memory photo 6" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><span class="memory-placeholder">📷<small>Add photo 6</small></span><figcaption data-edit="memoryCaption1">one of my favorite days</figcaption></figure>
+          <figure class="memory-card"><img src="images/photo-7.jpg" alt="Memory photo 7" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><span class="memory-placeholder">📷<small>Add photo 7</small></span><figcaption data-edit="memoryCaption2">the little things</figcaption></figure>
+          <div class="memory-quote handwritten" data-edit="memoryQuote">life is better with you in it ♡</div>
+          <figure class="memory-card"><img src="images/photo-8.jpg" alt="Memory photo 8" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><span class="memory-placeholder">📷<small>Add photo 8</small></span><figcaption data-edit="memoryCaption3">a day to remember</figcaption></figure>
+          <figure class="memory-card memory-wide"><img src="images/photo-9.jpg" alt="Memory photo 9" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><span class="memory-placeholder">📷<small>Add photo 9</small></span><figcaption data-edit="memoryCaption4">more memories to come</figcaption></figure>
+        </div>
+        <div class="memory-page-footer">KEEP THESE CLOSE ♡</div>
+      </div>
+      <button class="continue-button" id="toNotes">Continue <span>→</span></button>
+    </section>
+
+    <!-- A page for the recipient to write and save their own Christmas notes -->
+    <section class="screen notes-screen" id="notesScreen">
+      <header class="page-heading">
+        <span class="mini-label">A LITTLE SPACE FOR YOU</span>
+        <h2>Leave a little <em>note</em> ♡</h2>
+        <p class="heading-note">Write down a Christmas wish, a favorite moment, or anything you want to remember.</p>
+      </header>
+      <div class="notes-page">
+        <div class="notes-page-title handwritten">little notes &amp; wishes ✧</div>
+        <label class="notes-label" for="noteInput">Your note</label>
+        <textarea id="noteInput" class="note-input" rows="5" placeholder="Dear Christmas...&#10;&#10;This year I am thankful for..."></textarea>
+        <button class="add-note-button" id="addNote" type="button">Save my note <span>＋</span></button>
+        <p class="notes-hint" id="notesHint" aria-live="polite">Your notes are saved in this browser.</p>
+        <div class="saved-notes" id="savedNotes" aria-live="polite"><p class="empty-notes" id="emptyNotes">Your little notes will appear here ♡</p></div>
+        <div class="notes-footer handwritten">every little thought deserves a place ♡</div>
+      </div>
+      <button class="continue-button" id="toCake">Continue <span>→</span></button>
+    </section>
+
+    <section class="screen cake-screen" id="cakeScreen">
+      <div class="cake-card">
+        <p class="eyebrow">A LITTLE CHRISTMAS MAGIC</p>
+        <h2 data-edit="cakeTitle">Make a Christmas wish ✨</h2>
+        <p class="cake-instruction" id="cakeInstruction">Tap each candle to send a Christmas wish into the world!</p>
+        <div class="cake-scene">
+          <div class="candle-row">
+            <button class="candle" aria-label="Blow out candle 1"><span class="flame">🔥</span><span class="wick"></span></button>
+            <button class="candle" aria-label="Blow out candle 2"><span class="flame">🔥</span><span class="wick"></span></button>
+            <button class="candle" aria-label="Blow out candle 3"><span class="flame">🔥</span><span class="wick"></span></button>
+          </div>
+          <div class="cake-top"><span class="cake-holly">🌿</span><span class="cake-berry">🔴</span><span class="cake-holly">🌿</span></div><div class="cake-body"><span>❄</span><span>🎄</span><span>❄</span></div><div class="cake-plate"></div>
+        </div>
+        <p class="wish-message" id="wishMessage" aria-live="polite">Close your eyes and think of a Christmas wish...</p>
+      </div>
+      <button class="continue-button" id="toFinal" disabled>Continue <span>→</span></button>
+    </section>
+
+    <!-- SCREEN 5: A final Christmas wish -->
+    <section class="screen final-screen" id="finalScreen">
+      <div class="final-card">
+        <div class="wreath">🎅🏻　🎄　🦌</div>
+        <p class="eyebrow">ONE LAST THING...</p>
+        <h2 data-edit="finalTitle">May your Christmas be<br><em>full of magic!</em></h2>
+        <p data-edit="finalMessage">May your days be cozy, your heart be full, and your new year be full of wonderful surprises.</p>
+        <div class="divider-star">✦　♡　✦</div>
+        <p class="handwritten final-signoff">You deserve all the magic. <span>♡</span></p>
+      </div>
+      <button class="continue-button" id="backToGift">Back to your gift <span>↻</span></button>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
