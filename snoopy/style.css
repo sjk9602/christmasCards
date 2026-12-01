@@ -727,9 +727,25 @@ img {
     background: var(--gold);
 }
 
+
+
+.gift-bow {
+    position: absolute;
+    z-index: 5;
+    width: 150px;
+    height: 112px;
+    top: -60px;
+    left: 50%;
+    transform: translateX(-50%);
+    overflow: visible;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 2px #8a682b20);
+}
+
+
 .gift-lid {
     position: absolute;
-    z-index: 2;
+    z-index: 4;
     top: 30px;
     left: -7px;
     width: 159px;
@@ -737,18 +753,10 @@ img {
     border-radius: 5px;
     background: var(--dark-red);
     transition: transform .5s;
+    overflow: visible;
 }
 
-.gift-bow {
-    position: absolute;
-    z-index: 3;
-    top: 0;
-    left: 54px;
-    width: 38px;
-    height: 38px;
-    color: var(--gold);
-    font-size: 42px;
-}
+
 
 .gift-box.opened .gift-lid {
     transform: translate(30px, -55px) rotate(20deg);

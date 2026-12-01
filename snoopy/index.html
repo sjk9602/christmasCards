@@ -90,7 +90,7 @@
 
                     <a href="#letter" class="primary-button">Open your letter ↓</a>
 
-                    <div class="home-note">Made with love, just for you ♡</div>
+                    <div class="home-note">made with love, just for you ♡</div>
                 </div>
 
                 <div class="home-image-wrap">
@@ -283,11 +283,68 @@
                         Thank you for being you.
                     </p>
 
-                    <div class="gift-box" onclick="openFinalGift()">
-                        <div class="gift-lid"></div>
-                        <div class="gift-bow">♡</div>
-                        <div class="gift-body"></div>
+                    
+                <div class="gift-box" onclick="openFinalGift()">
+                    <div class="gift-lid">
+                        <svg class="gift-bow" viewBox="0 0 200 150"
+                            xmlns="http://www.w3.org/2000/svg"
+                            aria-hidden="true">
+
+                            <defs>
+                                <linearGradient id="goldRibbon" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#f5e4b3"/>
+                                    <stop offset="50%" stop-color="#d9b65d"/>
+                                    <stop offset="100%" stop-color="#b99242"/>
+                                </linearGradient>
+                            </defs>
+
+                            <g fill="none" stroke="url(#goldRibbon)"
+                            stroke-width="3.5" stroke-linecap="round"
+                            stroke-linejoin="round">
+
+                                <!-- Left loop -->
+                                <path d="M100 55 C82 34 57 13 34 23
+                                        C10 33 15 62 39 73
+                                        C62 84 84 72 100 55"/>
+
+                                <path d="M99 58 C77 43 53 28 34 35
+                                        C18 43 26 65 45 69
+                                        C67 75 85 66 99 58"/>
+
+                                <!-- Right loop -->
+                                <path d="M100 55 C118 34 143 13 166 23
+                                        C190 33 185 62 161 73
+                                        C138 84 116 72 100 55"/>
+
+                                <path d="M101 58 C123 43 147 28 166 35
+                                        C182 43 174 65 155 69
+                                        C133 75 115 66 101 58"/>
+
+                                <!-- Flowing left tail -->
+                                <path d="M94 61 C80 81 78 102 72 119
+                                        C68 131 61 136 54 142"/>
+
+                                <path d="M98 65 C91 87 92 105 84 119
+                                        C79 131 73 139 70 145"/>
+
+                                <!-- Flowing right tail -->
+                                <path d="M106 61 C120 81 122 102 128 119
+                                        C132 131 139 136 146 142"/>
+
+                                <path d="M102 65 C109 87 108 105 116 119
+                                        C121 131 127 139 130 145"/>
+
+                                <!-- Center knot details -->
+                                <path d="M91 54 Q100 44 109 54 Q112 62 100 67
+                                        Q88 62 91 54Z"
+                                    fill="url(#goldRibbon)" stroke-width="2.5"/>
+                            </g>
+                        </svg>
                     </div>
+
+                    <div class="gift-body"></div>
+                </div>
+
 
                     <p class="gift-instruction">Tap the present to open it!</p>
                     <div id="finalGiftMessage" class="final-gift-message">
@@ -313,7 +370,7 @@
 
         <!-- TREASURE HUNT TRACKER -->
         <div id="treasureTracker" class="treasure-tracker">
-            <div class="tracker-title">Snoopy hunt ♡</div>
+            <div class="tracker-title">Snoopy Hunt ♡</div>
             <div class="tracker-count"><span id="snoopyCount">0</span> / 5 found</div>
             <div class="tracker-progress">
                 <div id="treasureProgress"></div>
@@ -342,13 +399,13 @@
 
         <!-- FOOTER -->
         <footer>
-            <p>Made with love and a little Christmas magic ♡</p>
-            <p>🎄 Merry Christmas 🎄</p>
+            <p>made with love and a little christmas magic ♡</p>
+            <p>Merry Christmas</p>
         </footer>
 
         <!-- AUDIO -->
         <audio id="backgroundMusic" loop>
-            <source src="images/music.mp3" type="audio/mpeg">
+            <source src="images/magic-lights.mp3" type="audio/mpeg">
         </audio>
 
     </div>
