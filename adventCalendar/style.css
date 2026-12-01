@@ -1,0 +1,408 @@
+* { box-sizing: border-box; }
+html, body { min-height: 100%; margin: 0; }
+
+body {
+    min-height: 100vh;
+    color: #fff1dc;
+    font-family: "Fredoka", system-ui, sans-serif;
+    background: #fffaf0 url("assets/christmas-star-pattern.jpg") center center / 520px 520px repeat;
+}
+
+.page {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 14px;
+}
+
+/* the red box image; everything inside scales with its width */
+.content {
+    width: min(92vw, 520px, calc((100svh - 64px) * 0.6515));
+    aspect-ratio: 430 / 660;
+    container-type: inline-size;
+    background: url("assets/red-box.png") center / 100% 100% no-repeat;
+    filter: drop-shadow(0 16px 22px #3a0f1a66);
+}
+
+.inner {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 16.5cqw 7cqw 11cqw;
+}
+
+.tag {
+    display: inline-block;
+    padding: 1.6cqw 3.8cqw;
+    border-radius: 999px;
+    background: #fff7e9;
+    border: .5cqw dashed #d9a85a;
+    color: #a51d31;
+    font-size: 2.9cqw;
+    font-weight: 500;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+
+h1 {
+    margin: 3cqw 0 2cqw;
+    color: #fff7e9;
+    font-family: "Leckerli One", "Brush Script MT", cursive;
+    font-weight: 400;
+    font-size: 12.5cqw;
+    line-height: 1.1;
+    text-shadow: 0 .7cqw 0 #7a1626;
+}
+
+.subtitle {
+    margin: 0;
+    font-family: "Courgette", "Brush Script MT", cursive;
+    font-size: 4.6cqw;
+    line-height: 1.25;
+    color: #ffe4c4;
+}
+
+.envelope-button {
+    display: block;
+    position: relative;
+    width: 74cqw;
+    margin: 5cqw auto 4.6cqw;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    transition: transform .25s ease, filter .25s ease;
+    -webkit-tap-highlight-color: transparent;
+    filter: drop-shadow(0 2.4cqw 2.4cqw #00000055);
+}
+.envelope-button img { display: block; width: 100%; height: auto; }
+.envelope-button:hover { transform: translateY(-1.6cqw) rotate(-1deg); }
+.envelope-button:active { transform: translateY(-.3cqw) scale(.98); }
+.envelope-button:focus-visible { outline: .6cqw solid #ffd98f; outline-offset: 1.6cqw; border-radius: 2cqw; }
+
+.envelope-note {
+    position: absolute;
+    left: 9%;
+    top: 33%;
+    transform: rotate(-7deg);
+    transform-origin: left top;
+    text-align: left;
+    font-family: "Courgette", "Brush Script MT", cursive;
+    font-size: 4.2cqw;
+    line-height: 1.2;
+    color: #6b4a3a;
+    pointer-events: none;
+}
+
+.hint {
+    margin: 0;
+    color: #ffd98f;
+    font-size: 2.9cqw;
+    font-weight: 500;
+    letter-spacing: .14em;
+}
+
+.footer-note {
+    margin: 3cqw 0 0;
+    font-family: "Courgette", "Brush Script MT", cursive;
+    font-size: 3.8cqw;
+    color: #ffe4c4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; }
+}
+
+/* calendar page */
+
+.calendar-page {
+    --red: #c4283a;
+    --green: #1f5a3d;
+    --gold: #d9a85a;
+    color: #6b4a3a;
+    background: #cfe8da;
+}
+
+/* string of lights across the top, repeats sideways */
+.lights {
+    height: 80px;
+    background: url("assets/lights.svg") top center / 600px 90px repeat-x;
+}
+
+.calendar-page .page {
+    align-items: flex-start;
+    min-height: 0;
+    padding: 6px 14px 40px;
+}
+
+.cal {
+    container-type: inline-size;
+    width: min(100%, 440px);   /* was 760px; scales the tag, title, and pills down together */
+    margin: 0 auto;            /* keeps it centered */
+    text-align: center;
+}
+
+.calendar-page .tag {
+    background: url("assets/tag-pill.svg") center / 100% 100% no-repeat;
+    border: 0;
+    padding: 2cqw 5cqw;
+    font-size: 3cqw;
+    color: var(--red);
+}
+
+/* title block: no banner image and no fixed aspect-ratio, so no gap above the tree */
+.banner {
+    margin: 3cqw 0 5cqw;
+    padding: 0 4cqw;
+}
+/* red title with a cream shadow so it shows on the green */
+.calendar-page h1 {
+    margin: 0 0 1.2cqw;
+    font-size: 10.5cqw;
+    color: #c4283a;
+    text-shadow: 0 .7cqw 0 #fff7e9;
+}
+/* dark green subtitle */
+.calendar-page .subtitle {
+    font-size: 4.2cqw;
+    color: #1f5a3d;
+}
+
+/* tree image with the number buttons sitting on top */
+.tree {
+    position: relative;
+    container-type: inline-size;
+    aspect-ratio: 600 / 950;
+    width: 100%;               /* fills the smaller .cal, so no separate cap is needed */
+}
+.tree img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    filter: drop-shadow(0 1.4cqw 1.6cqw rgba(58, 15, 26, .25));
+}
+
+.hotspot {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 11.5%;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    background: url("assets/badge-red.svg") center / 100% 100% no-repeat;
+    color: #fff;
+    font: 700 5.6cqw "Fredoka", sans-serif;
+    filter: drop-shadow(0 .6cqw .8cqw rgba(58, 15, 26, .4));
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+.hotspot.big { width: 13.5%; font-size: 6.6cqw; }
+.hotspot:nth-of-type(even) { background-image: url("assets/badge-green.svg"); }
+.hotspot.opened { background-image: url("assets/badge-opened.svg"); color: #5a3a10; }
+.hotspot:hover { animation: wiggle .5s; }
+.hotspot:active { transform: translate(-50%, -50%) scale(.92); }
+.hotspot:focus-visible { outline: .8cqw solid #1d1d1d; outline-offset: 1.2cqw; border-radius: 50%; }
+
+@keyframes wiggle {
+    0%, 100% { transform: translate(-50%, -50%); }
+    25% { transform: translate(-50%, -50%) rotate(-12deg) scale(1.12); }
+    75% { transform: translate(-50%, -50%) rotate(12deg) scale(1.12); }
+}
+
+/* little cream pill under the tree */
+.note {
+    margin-top: 5cqw;
+    padding: 4cqw 7cqw 4.5cqw;
+    background: url("assets/tag-pill.svg") center / 100% 100% no-repeat;
+    filter: drop-shadow(0 1cqw 1.2cqw rgba(58, 15, 26, .25));
+}
+.calendar-page .hint {
+    color: #b07d2c;
+}
+.status {
+    margin: 1.4cqw 0 0;
+    font: 4cqw "Courgette", "Brush Script MT", cursive;
+    color: var(--green);
+}
+.calendar-page .footer-note {
+    margin: 2cqw 0 1.6cqw;
+    color: #8a5a48;
+}
+.back {
+    color: var(--red);
+    font-size: 3.2cqw;
+    letter-spacing: .06em;
+    text-decoration: none;
+}
+.back:hover { text-decoration: underline; }
+
+/* side note + photos */
+.layout {
+    display: flex;
+    gap: 80px;                /* space between the tree and the side stuff; raise to push them further out */
+    align-items: flex-start;
+    justify-content: center;
+    width: 100%;
+    max-width: 1060px;
+    margin: 0 auto;
+}
+.layout .cal { flex: 0 1 440px; margin: 0; }
+
+.side {
+    flex: 0 0 165px;          /* smaller side column */
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding-top: 200px;       /* lines the side stuff up with the top of the tree */
+}
+
+.polaroid {
+    margin: 0;
+    padding: 7px 7px 5px;
+    background: #fffaf0;
+    border-radius: 4px;
+    box-shadow: 0 8px 14px rgba(58, 15, 26, .25);
+    transform: rotate(var(--tilt, 0deg));
+    text-align: center;
+}
+.polaroid img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 2px;
+    background: #e8d9bf;      /* shows until your photo loads */
+}
+.polaroid figcaption {
+    margin: 6px 0 2px;
+    font: 12px "Courgette", "Brush Script MT", cursive;
+    color: #6b4a3a;
+}
+
+.note-card {
+    position: relative;
+    padding: 20px 14px 14px;
+    background: #fff7e9;
+    border: 2px dashed var(--gold);
+    border-radius: 12px;
+    box-shadow: 0 8px 14px rgba(58, 15, 26, .25);
+    transform: rotate(1.5deg);
+    color: #5a3a2e;
+}
+/* piece of tape on top */
+.note-card::before {
+    content: "";
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    width: 54px;
+    height: 18px;
+    transform: translateX(-50%) rotate(-3deg);
+    background: rgba(217, 168, 90, .55);
+}
+.note-card h3 { margin: 0 0 6px; font: 400 18px "Leckerli One", cursive; color: var(--red); }
+.note-card p { margin: 0 0 8px; font: 12.5px/1.45 "Courgette", cursive; }
+.note-card .note-sign { margin: 0; text-align: right; color: var(--green); }
+
+/* phones and small screens: tree on top, note and photos underneath */
+@media (max-width: 1000px) {
+    .layout { flex-direction: column; align-items: center; }
+    .layout .cal { order: -1; width: min(100%, 440px); flex: none; }
+    .side { flex: none; width: min(100%, 440px); flex-direction: row; flex-wrap: wrap; justify-content: center; padding-top: 0; }
+    .side .polaroid { width: 46%; }
+    .side .note-card { width: 100%; }
+}
+
+/* popup letter: red paper with gold edge and stitching, like the start page */
+dialog {
+    width: min(90vw, 400px);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    overflow: visible;
+}
+dialog::backdrop { background: rgba(58, 15, 26, .6); }
+
+.paper {
+    position: relative;
+    padding: 36px 30px 26px;
+    text-align: center;
+    color: #fff1dc;
+    background: linear-gradient(#a93443, #962a38);
+    border: 6px solid #e3c27f;
+    border-radius: 26px;
+    box-shadow: 0 16px 30px rgba(0, 0, 0, .35);
+    animation: lift .3s ease;
+}
+/* dashed stitching */
+.paper::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 2px dashed #f0d9a8;
+    border-radius: 18px;
+    pointer-events: none;
+}
+@keyframes lift {
+    from { transform: translateY(16px) rotate(-2deg); opacity: 0; }
+}
+
+.paper .paper-day {
+    margin: 0;
+    font: 500 11px "Fredoka", sans-serif;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: #ffd98f;
+}
+.paper h2 {
+    margin: 10px 0 14px;
+    font: 400 30px "Leckerli One", cursive;
+    color: #fff7e9;
+    text-shadow: 0 2px 0 #7a1626;
+}
+.paper p {
+    margin: 0;
+    font: italic 17px/1.5 "Courgette", cursive;
+    color: #ffe4c4;
+}
+.paper .paper-heart { margin-top: 18px; font-size: 16px; color: #ffd98f; }
+.paper .sign { margin: 4px 0 0; font-size: 16px; color: #ffd98f; }
+
+/* little X in the corner (closes the popup on its own) */
+.paper form { position: absolute; top: 16px; right: 16px; margin: 0; z-index: 1; }
+.paper .x {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #fff7e9;
+    color: #a51d31;
+    font: 600 18px/1 "Fredoka", sans-serif;
+    cursor: pointer;
+}
+
+/* "back to my calendar" pill */
+.paper .back-btn {
+    margin-top: 18px;
+    padding: 8px 20px;
+    border: 1.5px dashed #d9a85a;
+    border-radius: 999px;
+    background: #fff7e9;
+    color: #a51d31;
+    font: 500 14px "Fredoka", sans-serif;
+    cursor: pointer;
+}
+.paper .x:focus-visible, .paper .back-btn:focus-visible { outline: 3px solid #ffd98f; outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+    .paper, .hotspot:hover { animation: none; }
+}
