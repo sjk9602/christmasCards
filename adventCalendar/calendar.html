@@ -11,18 +11,19 @@
 </head>
 <body class="calendar-page">
     <div class="lights" aria-hidden="true"></div>
+    <div class="snow" id="snow" aria-hidden="true"></div>
 
     <main class="page">
         <div class="layout">
 
-            <!-- left: photos (swap in your own files in assets/) -->
+            <!-- photos on the left (change src to your own pics) -->
             <aside class="side">
                 <figure class="polaroid" style="--tilt:-4deg">
-                    <img src="assets/photo1.jpg" alt="">
+                    <img src="assets/photos/placeholder.svg" alt="">
                     <figcaption>us, last winter</figcaption>
                 </figure>
                 <figure class="polaroid" style="--tilt:3deg">
-                    <img src="assets/photo2.jpg" alt="">
+                    <img src="assets/photos/placeholder.svg" alt="">
                     <figcaption>our favorite day</figcaption>
                 </figure>
             </aside>
@@ -42,12 +43,13 @@
                 <div class="note">
                     <p class="hint">&#10022; TAP A GIFT TO OPEN &#10022;</p>
                     <p class="status" id="status" aria-live="polite"></p>
+                    <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
                     <p class="footer-note">made with a little extra Christmas magic &#9825;</p>
                     <a class="back" href="index.html">&#8592; back to the envelope</a>
                 </div>
             </section>
 
-            <!-- right: note + one more photo -->
+            <!-- note + photo on the right -->
             <aside class="side">
                 <div class="note-card">
                     <h3>Before you start...</h3>
@@ -56,23 +58,46 @@
                     <p class="note-sign">with love, Raiaa</p>
                 </div>
                 <figure class="polaroid" style="--tilt:-3deg">
-                    <img src="assets/photo3.jpg" alt="">
+                    <img src="assets/photos/placeholder.svg" alt="">
                     <figcaption>silly christmas photo</figcaption>
                 </figure>
+                <a class="to-letter" href="ending.html">
+                    <span>one last letter for you &#9825;</span>
+                    <svg viewBox="0 0 120 50" aria-hidden="true">
+                        <path d="M8 14c18 26 44 30 62 12s-6-22-8-4 30 24 48 14" fill="none" stroke="#c4283a" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M98 28l14 8-15 4" fill="none" stroke="#c4283a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
             </aside>
 
         </div>
     </main>
 
+    <!-- popup when you open a gift (filled in by script.js) -->
     <dialog id="gift-dialog" aria-labelledby="gift-title">
-        <div class="paper">
-            <form method="dialog"><button class="x" aria-label="Close">&times;</button></form>
-            <p class="paper-day" id="gift-day"></p>
-            <h2 id="gift-title"></h2>
-            <p id="gift-message"></p>
-            <p class="paper-heart">&#9825;</p>
-            <p class="sign">with love, Raiaa</p>
-            <button type="button" class="back-btn" id="gift-close">&#8592; Back to my calendar</button>
+        <div class="present" id="present">
+            <div class="giftbox" aria-hidden="true">
+                <div class="lid"><span class="bow"></span></div>
+                <div class="box"></div>
+            </div>
+            <div class="paper">
+                <span class="paper-bow" aria-hidden="true"><i></i></span>
+                <form method="dialog"><button class="x" aria-label="Close">&times;</button></form>
+                <p class="paper-day" id="gift-day"></p>
+                <div class="inside">
+                    <figure class="gift-photo">
+                        <img id="gift-photo" alt="">
+                        <figcaption id="gift-caption"></figcaption>
+                    </figure>
+                    <div class="gift-text">
+                        <h2 id="gift-title"></h2>
+                        <p id="gift-message"></p>
+                        <p class="paper-heart">&#9825;</p>
+                        <p class="sign">with love, Raiaa</p>
+                    </div>
+                </div>
+                <button type="button" class="back-btn" id="gift-close">&#8592; Back to my calendar</button>
+            </div>
         </div>
     </dialog>
     <script src="script.js"></script>
